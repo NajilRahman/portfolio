@@ -4,6 +4,7 @@ import { HeaderNav } from './components/layout/HeaderNav';
 import { MobileBottomBar } from './components/layout/MobileBottomBar';
 import { ScrollProgress } from './components/ui/ScrollProgress';
 import { HeroSection } from './components/sections/HeroSection';
+import { StorytellingChapterSection } from './components/sections/StorytellingChapterSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { SkillsSection } from './components/sections/SkillsSection';
 import { ProjectsShowcaseSection } from './components/sections/ProjectsShowcaseSection';
@@ -16,7 +17,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'faq', 'contact'];
+    const sections = ['hero', 'journey', 'about', 'skills', 'projects', 'experience', 'faq', 'contact'];
     const activeObservers: IntersectionObserver[] = [];
 
     sections.forEach((secId) => {
@@ -52,13 +53,14 @@ function App() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#D7D7D7] text-[#111111] font-sans overflow-x-hidden pb-16 md:pb-0">
+      <div className="relative min-h-screen bg-[#D7D7D7] text-[#0F172A] font-sans overflow-x-clip pb-20 md:pb-0">
         <ScrollProgress />
         <HeaderNav activeSection={activeSection} onNavigate={handleNavigate} />
         <MobileBottomBar activeSection={activeSection} onNavigate={handleNavigate} />
 
         <main>
           <HeroSection onNavigate={handleNavigate} />
+          <StorytellingChapterSection />
           <AboutSection />
           <SkillsSection />
           <ProjectsShowcaseSection />

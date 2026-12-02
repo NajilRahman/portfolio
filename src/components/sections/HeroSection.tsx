@@ -1,93 +1,116 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { profileData } from '../../data/portfolioData';
 import { IconGithub, IconLinkedin, IconMail, IconPhone } from '../ui/MinimalIcons';
 import { MonogramLogo } from '../ui/ArchitecturalDivider';
 
-import heroPortrait from '../../assets/hero-portrait.jpg';
-import myImage from '../../assets/myimage.jpg.jpeg';
-import contactHeadshot from '../../assets/contact-headshot.jpg';
+import portraitCasualHero from '../../assets/photos/portrait-casual-hero.jpg';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
 }
 
-const portraitFrames = [
-  { src: heroPortrait, caption: 'IT Team Lead @ FlumenX' },
-  { src: myImage, caption: 'Senior Full-Stack Developer' },
-  { src: contactHeadshot, caption: 'Kozhikode • Kerala, India' },
-];
-
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const heroRef = useRef<HTMLDivElement>(null);
   const leftColRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const [frameIdx, setFrameIdx] = useState(0);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const portraitImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         leftColRef.current,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' }
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
       );
       gsap.fromTo(
-        portraitRef.current,
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, delay: 0.1, ease: 'power3.out' }
+        portraitWrapRef.current,
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, delay: 0.08, ease: 'power3.out' }
       );
+
+      // Desktop-only Split Depth Parallax (prevents vertical overlap in mobile stacked layout)
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        gsap.to(leftColRef.current, {
+          y: -28,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        gsap.to(portraitImgRef.current, {
+          y: 36,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      });
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
-  const currentPortrait = portraitFrames[frameIdx];
-
   return (
     <section id="hero" ref={heroRef} className="relative overflow-hidden">
-      {/* SIGNATURE DIAGONAL SPLIT HERO (#D7D7D7 Left + #000000 Right) */}
-      <div className="relative min-h-[92vh] lg:min-h-screen bg-[#000000] lg:bg-[#D7D7D7] flex items-stretch">
-        {/* Desktop Angled Obsidian Right Half */}
+      {/* SIGNATURE DIAGONAL SPLIT HERO (#D7D7D7 Left + #100C0B Right matching studio backdrop) */}
+      <div className="relative lg:min-h-screen bg-[#100C0B] lg:bg-[#D7D7D7] flex items-stretch">
+        {/* Desktop Angled Studio-Black Right Panel */}
         <div
-          className="hidden lg:block absolute inset-y-0 right-0 w-[56%] bg-[#000000] hero-diagonal-black z-0 pointer-events-none"
+          className="hidden lg:block absolute inset-y-0 right-0 w-[55%] bg-[#100C0B] hero-diagonal-black z-0 pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 pt-24 pb-12 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* LEFT PANEL: Light Silver-Grey Editorial Typography */}
+        <div className="relative z-10 max-w-[1280px] mx-auto w-full px-4 sm:px-6 lg:px-10 pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-20 lg:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-6 items-center">
+          {/* LEFT PANEL: Crisp Architectural Typography (Zero Pills, Zero Blinking Dots) */}
           <div
             ref={leftColRef}
-            className="lg:col-span-6 bg-[#D7D7D7] lg:bg-transparent p-7 sm:p-10 lg:p-0 rounded-2xl lg:rounded-none order-2 lg:order-1"
+            className="lg:col-span-6 bg-[#E5E5E5] lg:bg-transparent p-5 sm:p-8 lg:p-0 order-2 lg:order-1"
           >
-            <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#4A4A4A] mb-5">
-              Kozhikode (Calicut) &bull; Thiruvananthapuram &bull; Kerala, India
-            </p>
+            <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-5">
+              <span className="w-6 sm:w-8 h-[2px] bg-[#D94E28] shrink-0" />
+              <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#3F3F46]">
+                Kozhikode &bull; Thiruvananthapuram &bull; Kerala
+              </span>
+            </div>
 
-            <p className="font-display font-bold text-xl sm:text-2xl lg:text-[28px] text-[#000000] mb-2">
+            <p className="font-display font-bold text-base sm:text-2xl lg:text-[28px] text-[#111111] mb-1 sm:mb-2">
               Hi, I am
             </p>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl xl:text-[62px] text-[#000000] tracking-tight leading-[1.06] mb-3">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl xl:text-[62px] text-[#000000] tracking-tight leading-[1.06] mb-2 sm:mb-3">
               Najil Rahman
             </h1>
 
-            <p className="font-display font-bold text-base sm:text-lg lg:text-xl text-[#6E6E6E] mb-4">
-              {profileData.title} @ {profileData.company}
+            <p className="font-display font-bold text-sm sm:text-lg lg:text-xl text-[#52525B] mb-3 sm:mb-4">
+              {profileData.title} <span className="text-[#D94E28]">@ {profileData.company}</span>
             </p>
 
-            <p className="text-xs sm:text-sm text-[#333333] max-w-md leading-relaxed mb-8 font-medium">
-              Full-Stack Web &amp; Mobile Engineer building enterprise ERP &amp; payroll engines
-              (150K+ users), 20K+ Solar Expo QR event systems, Linux VPS infrastructure, and
-              Technical SEO, AEO &amp; GEO platforms across Kozhikode &amp; Kerala.
+            <p className="text-xs sm:text-sm text-[#27272A] max-w-md leading-relaxed mb-6 sm:mb-8 font-medium">
+              Full-stack architect building enterprise ERP &amp; payroll engines (150K+ users),
+              20K+ Solar Expo QR event systems, Next.js &amp; React Native platforms, Ubuntu Linux
+              VPS hosting, and Technical SEO, AEO &amp; GEO across Kozhikode &amp; Kerala.
             </p>
 
-            {/* Tactile Raised Square Icon Tiles matching Reference Theme */}
+            {/* Tactile Square Social Tiles with True Brand Colors on Hover */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <a
                 href={`mailto:${profileData.email}`}
                 aria-label="Email Najil Rahman"
                 title={profileData.email}
-                className="w-11 h-11 rounded-[4px] bg-[#C4C4C4] text-[#000000] shadow-[0_4px_10px_rgba(0,0,0,0.18)] hover:bg-[#000000] hover:text-white flex items-center justify-center transition-all"
+                className="w-11 h-11 rounded-[4px] bg-[#C8C8C8] text-[#111111] shadow-[0_4px_10px_rgba(0,0,0,0.16)] hover:bg-[#EA4335] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <IconMail size={20} />
               </a>
@@ -97,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 rel="noreferrer"
                 aria-label="Najil Rahman GitHub"
                 title="GitHub"
-                className="w-11 h-11 rounded-[4px] bg-[#C4C4C4] text-[#000000] shadow-[0_4px_10px_rgba(0,0,0,0.18)] hover:bg-[#000000] hover:text-white flex items-center justify-center transition-all"
+                className="w-11 h-11 rounded-[4px] bg-[#C8C8C8] text-[#111111] shadow-[0_4px_10px_rgba(0,0,0,0.16)] hover:bg-[#181717] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <IconGithub size={20} />
               </a>
@@ -107,7 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 rel="noreferrer"
                 aria-label="Najil Rahman LinkedIn"
                 title="LinkedIn"
-                className="w-11 h-11 rounded-[4px] bg-[#C4C4C4] text-[#000000] shadow-[0_4px_10px_rgba(0,0,0,0.18)] hover:bg-[#000000] hover:text-white flex items-center justify-center transition-all"
+                className="w-11 h-11 rounded-[4px] bg-[#C8C8C8] text-[#111111] shadow-[0_4px_10px_rgba(0,0,0,0.16)] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <IconLinkedin size={20} />
               </a>
@@ -115,7 +138,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 href={`tel:${profileData.phone}`}
                 aria-label="Call Najil Rahman"
                 title={profileData.phone}
-                className="w-11 h-11 rounded-[4px] bg-[#C4C4C4] text-[#000000] shadow-[0_4px_10px_rgba(0,0,0,0.18)] hover:bg-[#000000] hover:text-white flex items-center justify-center transition-all"
+                className="w-11 h-11 rounded-[4px] bg-[#C8C8C8] text-[#111111] shadow-[0_4px_10px_rgba(0,0,0,0.16)] hover:bg-[#16A34A] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <IconPhone size={20} />
               </a>
@@ -123,95 +146,74 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
             <div className="flex flex-wrap items-center gap-4">
               <button
-                onClick={() => onNavigate('projects')}
-                className="px-6 py-3 bg-[#000000] text-white font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#2B2B2B] transition-colors cursor-pointer"
+                onClick={() => onNavigate('journey')}
+                className="px-6 py-3 bg-[#111111] text-white font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#D94E28] transition-colors cursor-pointer"
               >
-                Explore Portfolio
+                Explore Story
               </button>
               <a
                 href="/NAJIL_RAHMAN_PM_2Page.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-3 border-2 border-[#000000] text-[#000000] font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#000000] hover:text-white transition-colors"
+                className="px-5 py-3 border-2 border-[#111111] text-[#111111] font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#111111] hover:text-white transition-colors"
               >
                 Download CV
               </a>
             </div>
           </div>
 
-          {/* RIGHT PANEL: High-Contrast Studio Portrait on Pitch Black */}
+          {/* RIGHT PANEL: Seamless Borderless Studio Portrait Blending into Dark Split */}
           <div
-            ref={portraitRef}
-            className="lg:col-span-6 flex flex-col items-center lg:items-end justify-center order-1 lg:order-2 relative"
+            ref={portraitWrapRef}
+            className="lg:col-span-6 flex flex-col items-center lg:items-end justify-end order-1 lg:order-2 relative lg:self-end"
           >
-            <div className="relative w-full max-w-[400px] xl:max-w-[440px]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#0A0A0A] border border-white/15 shadow-2xl">
+            <div className="w-full max-w-[235px] sm:max-w-[300px] lg:max-w-[430px] xl:max-w-[470px]">
+              <div className="relative aspect-[4/4] sm:aspect-[3/4] overflow-hidden bg-[#100C0B]">
                 <img
-                  src={currentPortrait.src}
-                  alt={`Najil Rahman P M — ${currentPortrait.caption} — Senior Web Developer in Kozhikode, Kerala`}
-                  className="w-full h-full object-cover object-top grayscale-[15%] contrast-[1.06] transition-all duration-500"
+                  ref={portraitImgRef}
+                  src={portraitCasualHero}
+                  alt="Najil Rahman P M — Senior Full-Stack Developer & IT Team Lead in Kozhikode, Kerala"
+                  className="w-full h-full object-cover object-top"
+                  style={{
+                    maskImage: 'radial-gradient(ellipse 88% 92% at 50% 48%, black 66%, transparent 100%)',
+                    WebkitMaskImage: 'radial-gradient(ellipse 88% 92% at 50% 48%, black 66%, transparent 100%)',
+                  }}
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-80" />
-
-                <div className="absolute bottom-5 left-5 right-16">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B5B5B5] mb-1">
-                    {currentPortrait.caption}
-                  </div>
-                  <div className="font-display font-bold text-lg text-white">
-                    {profileData.name}
-                  </div>
-                </div>
-
-                {/* Bottom-Right Gallery Cycle Button */}
-                <button
-                  type="button"
-                  onClick={() => setFrameIdx((prev) => (prev + 1) % portraitFrames.length)}
-                  title="Switch portrait frame"
-                  aria-label="Switch portrait frame"
-                  className="absolute bottom-4 right-4 w-9 h-9 bg-[#1A1A1A]/90 border border-white/25 text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polyline points="15 3 21 3 21 9" />
-                    <polyline points="9 21 3 21 3 15" />
-                    <line x1="21" y1="3" x2="14" y2="10" />
-                    <line x1="3" y1="21" x2="10" y2="14" />
-                  </svg>
-                </button>
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#100C0B] via-[#100C0B]/60 to-transparent pointer-events-none" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* DARK ARCHITECTURAL MANIFESTO & SOLAR EXPO SPOTLIGHT BAND (#1D1D1D) */}
-      <div className="relative bg-[#1D1D1D] text-white py-14 sm:py-16 border-y border-white/10 overflow-hidden">
-        {/* Oversized Subtle Watermark Monogram on Right */}
+      {/* EDITORIAL SPOTLIGHT BAND */}
+      <div className="relative bg-[#161616] text-white py-10 sm:py-14 lg:py-16 border-y border-white/10 overflow-hidden">
         <div
           className="hidden md:flex absolute right-8 lg:right-16 top-1/2 -translate-y-1/2 opacity-[0.06] pointer-events-none select-none"
           aria-hidden="true"
         >
-          <MonogramLogo size={280} className="text-white" />
+          <MonogramLogo size={260} className="text-white" />
         </div>
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <h2 className="font-display font-bold text-lg sm:text-xl tracking-[0.22em] uppercase text-white mb-4">
-              KOZHIKODE &bull; KERALA &bull; PRODUCTION SCALE ENGINEERING
-            </h2>
-            <p className="text-sm sm:text-base text-[#D4D4D4] leading-relaxed mb-7">
-              From leading engineering teams at <strong className="text-white">FlumenX</strong> to
-              scaling statutory payroll for <strong className="text-white">150,000+ employees</strong>{' '}
-              at Luvid Technologies, I build systems built to survive real traffic. During the 3-day{' '}
+            <div className="font-mono text-xs tracking-[0.22em] uppercase text-[#D94E28] font-bold mb-3">
+              00 &mdash; Production Scale Across Kerala
+            </div>
+            <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed mb-7">
+              Leading engineering teams at <strong className="text-white">FlumenX</strong> while
+              previously scaling statutory payroll for <strong className="text-white">150,000+ employees</strong>{' '}
+              at Luvid Technologies. During the 3-day{' '}
               <strong className="text-white">Solar Expo (Masters Expo)</strong>, I ran on-site QR
               entry software operations and coordinated <strong className="text-white">15+ event staff</strong>{' '}
-              to scan and manage <strong className="text-white">20,000+ attendees</strong> seamlessly.
+              to scan and manage <strong className="text-white">20,000+ attendees</strong>.
             </p>
             <button
-              onClick={() => onNavigate('about')}
-              className="px-6 py-2 border-x-2 border-white text-xs font-display font-bold tracking-[0.2em] uppercase text-white hover:bg-white hover:text-[#000000] transition-colors cursor-pointer"
+              onClick={() => onNavigate('journey')}
+              className="px-6 py-2.5 border-x-2 border-white text-xs font-display font-bold tracking-[0.2em] uppercase text-white hover:bg-white hover:text-[#111111] transition-colors cursor-pointer"
             >
-              READ MORE
+              Read The Journey
             </button>
           </div>
         </div>

@@ -1,14 +1,21 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { profileData } from '../../data/portfolioData';
 import { SectionOrnament } from '../ui/ArchitecturalDivider';
+
+import portraitShirtSmile from '../../assets/photos/portrait-shirt-smile.jpg';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const pillars = [
   {
     title: 'FULL-STACK & MOBILE',
+    accent: '#2563EB',
     description:
       'Architecting production web and cross-platform apps with Next.js (14–16), React 19, React Native (Expo), Node.js, Express, MongoDB, Fastify, and TypeScript.',
     icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <polyline points="16 18 22 12 16 6" />
         <polyline points="8 6 2 12 8 18" />
         <line x1="14" y1="4" x2="10" y2="20" />
@@ -17,10 +24,11 @@ const pillars = [
   },
   {
     title: 'SYSTEMS, VPS & SECURITY',
+    accent: '#D94E28',
     description:
       'Building double-entry accounting ERPs, 150K+ employee payroll pipelines, WebAuthn/SSO gateways, MongoDB Replica Sets, and Ubuntu Linux VPS hosting (Nginx, PM2, SSL/TLS).',
     icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="2" y="3" width="20" height="7" rx="1" />
         <rect x="2" y="14" width="20" height="7" rx="1" />
         <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
@@ -30,10 +38,11 @@ const pillars = [
   },
   {
     title: 'SEO, AEO, GEO & EVENT OPS',
+    accent: '#16A34A',
     description:
       'Driving Kozhikode & Kerala search visibility via Technical SEO, AEO, GEO (llms.txt, JSON-LD, Search Console) and commanding 20K+ attendee live QR expo operations.',
     icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <circle cx="12" cy="12" r="10" />
         <line x1="2" y1="12" x2="22" y2="12" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -42,86 +51,145 @@ const pillars = [
   },
 ];
 
+const metricColors = ['#D94E28', '#16A34A', '#2563EB', '#0284C7'];
+
 export const AboutSection: React.FC = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.about-editorial-item',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 78%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about" className="py-20 sm:py-28 bg-[#D7D7D7] text-[#111111]">
-      <div className="max-w-[1140px] mx-auto px-6 sm:px-10">
-        {/* Signature Boxed Centered Title */}
-        <div className="text-center mb-12">
-          <h2 className="section-boxed-title text-xl sm:text-2xl">ABOUT ME</h2>
+    <section
+      id="about"
+      ref={sectionRef}
+      className="py-16 sm:py-24 lg:py-28 bg-[#D7D7D7] text-[#111111] bg-architectural-grid"
+    >
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Boxed Header */}
+        <div className="text-center mb-10 sm:mb-14">
+          <h2 className="section-boxed-title text-lg sm:text-2xl">ABOUT ME</h2>
           <SectionOrnament variant="dark" />
-          <p className="text-sm sm:text-base text-[#333333] max-w-3xl mx-auto leading-relaxed mt-6">
+          <p className="text-xs sm:text-base text-[#27272A] max-w-3xl mx-auto leading-relaxed mt-5 sm:mt-6">
             {profileData.bio[0]}
           </p>
         </div>
 
-        {/* High-Contrast Architectural Stats Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        {/* Crisp Architectural Metric Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 sm:mb-14">
           {profileData.metrics.map((metric, idx) => (
             <div
               key={idx}
-              className="p-5 sm:p-6 bg-[#E5E5E5] border-2 border-[#000000] transition-transform hover:-translate-y-1"
+              className="about-editorial-item p-3.5 sm:p-6 bg-[#EFEFEF] border border-black/15 hover:border-black transition-all"
+              style={{ borderTopWidth: '3px', borderTopColor: metricColors[idx % metricColors.length] }}
             >
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#000000] mb-1">
+              <div className="font-display font-extrabold text-2xl sm:text-4xl text-[#111111] mb-1">
                 {metric.value}
               </div>
-              <div className="font-display font-bold text-xs uppercase tracking-wider text-[#000000] mb-1">
+              <div className="font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider text-[#111111] mb-1">
                 {metric.label}
               </div>
-              <p className="text-[11px] sm:text-xs text-[#444444] leading-snug">
+              <p className="text-[11px] sm:text-xs text-[#52525B] leading-snug">
                 {metric.detail}
               </p>
             </div>
           ))}
         </div>
 
-        {/* 3 Engineering Pillars (Classic Reference Grid) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
+        {/* Single Purposeful Editorial Portrait + Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-10 sm:mb-14 items-stretch">
+          <div className="about-editorial-item lg:col-span-4">
+            <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px] overflow-hidden border-2 border-[#111111] bg-[#141414]">
+              <img
+                src={portraitShirtSmile}
+                alt="Najil Rahman P M — Kozhikode Full-Stack Web Developer"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 to-transparent text-white">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8]">
+                  Kozhikode &bull; Kerala
+                </div>
+                <div className="font-display font-bold text-base">
+                  {profileData.name}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="about-editorial-item lg:col-span-8 p-5 sm:p-7 lg:p-9 bg-[#EFEFEF] border border-black/15 flex flex-col justify-between gap-6">
+            <div className="space-y-4 text-sm sm:text-base text-[#27272A] leading-relaxed">
+              <p>{profileData.bio[1]}</p>
+              <p>{profileData.bio[2]}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-black/15">
+              <div className="p-4 bg-[#111111] text-white">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] font-bold mb-1">
+                  Current Role &bull; Jul. 2026 – Present
+                </div>
+                <div className="font-display font-bold text-sm text-white">
+                  {profileData.title} @ {profileData.company}
+                </div>
+                <div className="text-xs text-[#A1A1AA] mt-1">
+                  Leading 3–5 devs &bull; 7+ live platforms
+                </div>
+              </div>
+
+              <div className="p-4 bg-white border border-black/15">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#2563EB] font-bold mb-1">
+                  Education &bull; {profileData.education.period}
+                </div>
+                <div className="font-display font-bold text-sm text-[#111111]">
+                  {profileData.education.degree} in {profileData.education.field}
+                </div>
+                <div className="text-xs text-[#52525B] mt-1">
+                  {profileData.education.institution}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 Engineering Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((pillar) => (
-            <div key={pillar.title} className="relative pt-2">
-              <div className="text-[#000000]/25 mb-3">{pillar.icon}</div>
-              <h3 className="font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase text-[#000000] mb-3">
+            <div
+              key={pillar.title}
+              className="about-editorial-item p-6 bg-[#EFEFEF] border border-black/15 hover:border-black transition-colors"
+            >
+              <div
+                className="w-11 h-11 flex items-center justify-center mb-4 text-white"
+                style={{ backgroundColor: pillar.accent }}
+              >
+                {pillar.icon}
+              </div>
+              <h3 className="font-display font-bold text-sm sm:text-base tracking-[0.14em] uppercase text-[#111111] mb-2">
                 {pillar.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#333333] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3F3F46] leading-relaxed">
                 {pillar.description}
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Narrative + Current Leadership & Education Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t-2 border-[#000000]/15 items-start">
-          <div className="lg:col-span-7 space-y-4 text-sm text-[#2A2A2A] leading-relaxed">
-            <p>{profileData.bio[1]}</p>
-            <p>{profileData.bio[2]}</p>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            <div className="p-5 bg-[#000000] text-white">
-              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A3A3A3] mb-1">
-                Current Role &bull; Jul. 2026 – Present
-              </div>
-              <div className="font-display font-bold text-base text-white">
-                {profileData.title} @ {profileData.company}
-              </div>
-              <div className="text-xs text-[#CCCCCC] mt-1">
-                Leading 3–5 devs &bull; 7+ live platforms &bull; Thiruvananthapuram / Kozhikode
-              </div>
-            </div>
-
-            <div className="p-5 bg-[#E5E5E5] border border-[#000000]/30">
-              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#555555] mb-1">
-                Education &bull; {profileData.education.period}
-              </div>
-              <div className="font-display font-bold text-base text-[#000000]">
-                {profileData.education.degree} in {profileData.education.field}
-              </div>
-              <div className="text-xs text-[#444444] mt-1">
-                {profileData.education.institution} &bull; {profileData.education.location}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

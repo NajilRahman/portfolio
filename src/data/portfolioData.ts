@@ -74,7 +74,7 @@ export const projectsData: Project[] = [
       "Granular role- and scope-based permission resolvers, CSRF middleware, and automated PDF/Excel reporting"
     ],
     iconName: "LayoutDashboard",
-    imageUrl: "/images/worksphere.png",
+    imageUrl: "/images/employee_portal.jpg",
     demoUrl: "#",
     sourceUrl: "https://github.com/NajilRahman",
     isPrivate: true,
@@ -149,7 +149,7 @@ export const projectsData: Project[] = [
       "Firebase Admin user synchronization bridged across Node.js/TypeScript and Django service layers"
     ],
     iconName: "ShoppingBag",
-    imageUrl: "/images/susrutha.png",
+    imageUrl: "/images/welgate_commerce.jpg",
     demoUrl: "#",
     sourceUrl: "https://github.com/NajilRahman",
     isPrivate: true,
@@ -165,7 +165,7 @@ export const projectsData: Project[] = [
     company: "FlumenX",
     category: "enterprise",
     tagline: "Executive Command Center with OAuth Integrations & AI Morning Briefs",
-    description: "Private full-stack executive operating system built with Next.js 14 App Router, TypeScript, MongoDB, and Tailwind CSS. Features zero-login `/portal/[slug]` team portals, real-time approval queues, AES-256 encrypted browser-configured Google Workspace & Microsoft 365 OAuth integrations, and Gemini/Claude AI executive briefs.",
+    description: "Private full-stack executive operating system built with Next.js 14 App Router, TypeScript, MongoDB, and Tailwind CSS. Features zero-login slug-based team portals, real-time approval queues, AES-256 encrypted browser-configured Google Workspace & Microsoft 365 OAuth integrations, and Gemini/Claude AI executive briefs.",
     technologies: ["Next.js 14", "TypeScript", "MongoDB", "JWT", "AES-256 Encryption", "Google/Microsoft OAuth", "Gemini / Claude AI", "PM2", "Nginx"],
     impact: "Centralized executive approvals, team tasks, financial alerts, and multi-provider mail/calendar OAuth integrations into a unified command cockpit.",
     architecturePoints: [
@@ -215,7 +215,7 @@ export const projectsData: Project[] = [
     company: "Personal SaaS Project",
     category: "ecommerce",
     tagline: "Multi-Tenant Storefront Engine & MongoDB Replica Set Pipeline",
-    description: "Self-engineered multi-tenant SaaS e-commerce platform (`D:\\project ideas\\SaSS ECOMERCE`). Built with Next.js 14 App Router, Express, TypeScript, and MongoDB replica sets. Features dynamic tenant storefront routing, background image optimization pipelines (Sharp & Cloudinary), Zustand store state management, and Zod payload validation.",
+    description: "Self-engineered multi-tenant SaaS e-commerce platform built with Next.js 14 App Router, Express, TypeScript, and MongoDB replica sets. Features dynamic tenant storefront routing, background image optimization pipelines (Sharp & Cloudinary), Zustand store state management, and Zod payload validation.",
     technologies: ["Next.js 14", "Express.js", "TypeScript", "MongoDB Replica Set", "Zustand", "Sharp", "Cloudinary", "Zod", "Tailwind CSS"],
     impact: "Constructed an end-to-end multi-tenant e-commerce platform supporting dynamic subdomains, custom tenant themes, and atomic transactional orders.",
     architecturePoints: [
@@ -240,11 +240,11 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Multi-Tenant Statutory Payroll Processor & Go Microservice (150K+ Employees)",
-    description: "High-volume statutory payroll calculation engine, shift management, and workforce compliance processing platform built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\worksphere-*`). Powered by a multi-threaded Go calculation microservice (`salary-processor-go`), CPU-aware Node.js worker clusters, and AG-Grid data tables for instant calculation of PF, ESI, overtime, vouchers, and statutory tax rules.",
+    description: "High-volume statutory payroll calculation engine, shift management, and workforce compliance processing platform built at Luvid Technologies. Powered by a multi-threaded Go calculation microservice, CPU-aware Node.js worker clusters, and AG-Grid data tables for instant calculation of PF, ESI, overtime, vouchers, and statutory tax rules.",
     technologies: ["Node.js", "Go", "Express.js", "TypeScript", "React", "Redux Toolkit", "AG-Grid", "MongoDB", "Redis"],
     impact: "Processed compliant monthly statutory payroll for 150,000+ employees with zero calculation failures. Boosted request throughput by 65%.",
     architecturePoints: [
-      "Dedicated multi-threaded Go statutory calculation microservice (`salary-processor-go`) integration",
+      "Dedicated multi-threaded Go statutory calculation microservice integration",
       "Node.js cluster worker distribution across multi-core CPU server instances",
       "AG-Grid Enterprise integration handling 100,000+ employee records with real-time editing"
     ],
@@ -266,7 +266,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "saas",
     tagline: "Orchestrated Multi-Service Suite (Auth Gateway, CRM & Flow E-Commerce)",
-    description: "Unified enterprise microservice platform engineered at Luvid Technologies (`D:\\luvidtechnologies\\projects\\ecosystem-suite`). Integrates centralized OAuth2/SSO identity provider (`auth-api`/`auth-ui`), omnichannel CRM (`crm-api`/`crm-ui`), and the Flow E-Commerce & PDF reporting engine (`flow-api`/`flow-ui`) running concurrently with zero-trust session handoffs.",
+    description: "Unified enterprise microservice platform engineered at Luvid Technologies. Integrates a centralized OAuth2/SSO identity provider, omnichannel CRM, and the Flow E-Commerce & PDF reporting engine running concurrently with zero-trust session handoffs.",
     technologies: ["Node.js", "Express.js 5", "TypeScript", "React", "Next.js", "PDFKit", "Zod", "MongoDB", "Redis", "Concurrently"],
     impact: "Unified multi-domain corporate workflows into a single orchestrated ecosystem powered by shared zero-trust auth and automated PDF/XLSX export pipelines.",
     architecturePoints: [
@@ -291,7 +291,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Next.js 15 PWA Shift Roster & Automated Timecard Export Engine",
-    description: "Enterprise workforce shift allocation, leave approval, and attendance calculation PWA built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\samay-*`). Engineered with Next.js 15, React 19, Radix UI, and AG-Grid Enterprise. Features client-side html2canvas & jsPDF pipelines for dynamic payslip and timecard generation.",
+    description: "Enterprise workforce shift allocation, leave approval, and attendance calculation PWA built at Luvid Technologies. Engineered with Next.js 15, React 19, Radix UI, and AG-Grid Enterprise. Features client-side html2canvas & jsPDF pipelines for dynamic payslip and timecard generation.",
     technologies: ["Next.js 15", "React 19", "Express.js 5", "TypeScript", "PWA", "Radix UI", "AG-Grid", "jsPDF", "MongoDB"],
     impact: "Automated daily time tracking, rotational shift roster allocations, and instant PDF report exports for enterprise operations teams.",
     architecturePoints: [
@@ -316,7 +316,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "security",
     tagline: "OAuth2 / FIDO2 WebAuthn Passwordless Identity Provider & Token Handoff Gateway",
-    description: "Centralized single sign-on (SSO) authentication gateway and zero-trust identity provider engineered at Luvid Technologies (`D:\\luvidtechnologies\\projects\\SSO`). Manages secure cross-domain JWT code exchanges, FIDO2 WebAuthn passkey authentication, SameSite HttpOnly cookie protection, and sliding-window rate limiting.",
+    description: "Centralized single sign-on (SSO) authentication gateway and zero-trust identity provider engineered at Luvid Technologies. Manages secure cross-domain JWT code exchanges, FIDO2 WebAuthn passkey authentication, SameSite HttpOnly cookie protection, and sliding-window rate limiting.",
     technologies: ["Node.js", "Express.js", "TypeScript", "WebAuthn", "MongoDB", "JWT", "Redis", "Helmet"],
     impact: "Secured enterprise microservices against session hijacking, credential sniffing, and brute-force vectors with token hand-offs.",
     architecturePoints: [
@@ -341,7 +341,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Multi-Tenant Core Operations, Procurement & Financial Accounting System",
-    description: "Comprehensive multi-tenant ERP platform managing enterprise procurement, vendor invoicing, financial ledgers, and multi-department approval workflows engineered at Luvid Technologies (`D:\\luvidtechnologies\\projects\\ERP`). Features modular controller factories that eliminate duplicate business logic.",
+    description: "Comprehensive multi-tenant ERP platform managing enterprise procurement, vendor invoicing, financial ledgers, and multi-department approval workflows engineered at Luvid Technologies. Features modular controller factories that eliminate duplicate business logic.",
     technologies: ["Node.js", "Express.js", "TypeScript", "MongoDB", "React", "Tailwind CSS", "Mongoose"],
     impact: "Unified company-wide operational accounting, procurement tracking, and inventory ledgers while cutting duplicate backend logic by 40%.",
     architecturePoints: [
@@ -366,7 +366,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Real-Time Field Labor Dispatch & Duty Verification Platform",
-    description: "On-demand labor deployment and field worker management system engineered at Luvid Technologies (`D:\\luvidtechnologies\\projects\\labourjet`). Features live Socket.IO push alerts for job allocation, Cloudinary image upload workflows, and Docker/Nginx production deployment.",
+    description: "On-demand labor deployment and field worker management system engineered at Luvid Technologies. Features live Socket.IO push alerts for job allocation, Cloudinary image upload workflows, and Docker/Nginx production deployment.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Socket.IO", "Cloudinary", "Docker", "Nginx", "React"],
     impact: "Digitized field labor dispatching and duty verification with real-time push alerts and automated worker allocation pipelines.",
     architecturePoints: [
@@ -391,7 +391,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "healthcare",
     tagline: "Clinical Operations, FullCalendar Scheduler & Patient Portal",
-    description: "Comprehensive healthcare and clinical administration platform built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\superwell-*`). Features FullCalendar appointment scheduling, patient EMR history, AG-Grid patient records, and multi-department consultation management.",
+    description: "Comprehensive healthcare and clinical administration platform built at Luvid Technologies. Features FullCalendar appointment scheduling, patient EMR history, AG-Grid patient records, and multi-department consultation management.",
     technologies: ["React 18", "Express.js", "TypeScript", "FullCalendar", "AG-Grid", "Redux Toolkit", "MongoDB"],
     impact: "Centralized patient appointment schedules, clinical history ledgers, and doctor consultation workflows into a unified hospital system.",
     architecturePoints: [
@@ -416,7 +416,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "fintech",
     tagline: "Automated Credit Scoring, EMI Disbursement & Micro-Lending Portal",
-    description: "FinTech lending operations platform engineered at Luvid Technologies (`D:\\luvidtechnologies\\projects\\lendit-api`). Manages applicant credit scoring, automated loan approval matrices, EMI repayment schedules, and interest calculation pipelines.",
+    description: "FinTech lending operations platform engineered at Luvid Technologies. Manages applicant credit scoring, automated loan approval matrices, EMI repayment schedules, and interest calculation pipelines.",
     technologies: ["Node.js", "Express.js", "TypeScript", "MongoDB", "Redis", "Zod"],
     impact: "Automated micro-loan verification, interest processing, and disbursement schedules with zero calculation discrepancies.",
     architecturePoints: [
@@ -441,7 +441,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Multi-Location Stock Movement Tracking & Batch Expiry Auditing Engine",
-    description: "High-concurrency stock tracking and warehouse inventory management system built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\stocksigo-api`). Handles SKU barcode scanning, inter-warehouse stock transfers, minimum stock alert triggers, and batch expiry tracking.",
+    description: "High-concurrency stock tracking and warehouse inventory management system built at Luvid Technologies. Handles SKU barcode scanning, inter-warehouse stock transfers, minimum stock alert triggers, and batch expiry tracking.",
     technologies: ["Node.js", "Express.js", "TypeScript", "MongoDB", "Redis", "BullMQ"],
     impact: "Eliminated inventory stock-out incidents and automated batch expiry notifications across multiple regional fulfillment centers.",
     architecturePoints: [
@@ -466,7 +466,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "crm",
     tagline: "Automated Campaign Nurturing, Lead Scoring & Sales Funnel Analytics",
-    description: "Customer Relationship Management (CRM) & marketing automation platform built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\arnoc marketing`). Features automated lead capturing, pipeline staging, campaign tracking, and multi-channel notification dispatchers.",
+    description: "Customer Relationship Management (CRM) & marketing automation platform built at Luvid Technologies. Features automated lead capturing, pipeline staging, campaign tracking, and multi-channel notification dispatchers.",
     technologies: ["Node.js", "TypeScript", "React", "Express.js", "MongoDB", "Socket.IO"],
     impact: "Accelerated lead conversion rates and sales pipeline visibility with real-time lead score calculation engines.",
     architecturePoints: [
@@ -491,7 +491,7 @@ export const projectsData: Project[] = [
     company: "Luvid Technologies",
     category: "enterprise",
     tagline: "Smart Property Rental Management & Tenant Ledger System",
-    description: "Real estate property rental & asset management engine built at Luvid Technologies (`D:\\luvidtechnologies\\projects\\rentalflow-app`). Manages tenant lease contracts, automated rent payment reminders, maintenance requests, and unit availability analytics.",
+    description: "Real estate property rental & asset management engine built at Luvid Technologies. Manages tenant lease contracts, automated rent payment reminders, maintenance requests, and unit availability analytics.",
     technologies: ["Node.js", "Express.js", "React", "TypeScript", "MongoDB", "Tailwind CSS"],
     impact: "Automated tenant billing, lease expiry tracking, and property maintenance dispatches across residential and commercial units.",
     architecturePoints: [

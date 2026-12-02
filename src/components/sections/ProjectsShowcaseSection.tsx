@@ -1,12 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projectsData } from '../../data/portfolioData';
 import type { Project } from '../../types/portfolio';
 import { IconArrowUpRight, IconGithub } from '../ui/MinimalIcons';
 import { SectionOrnament } from '../ui/ArchitecturalDivider';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const ProjectsShowcaseSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const categories = [
     { id: 'all', label: 'ALL' },
@@ -35,30 +40,56 @@ export const ProjectsShowcaseSection: React.FC = () => {
     };
   }, [selectedProject]);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.showcase-project-card');
+      gsap.fromTo(
+        cards,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.06,
+          duration: 0.5,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeCategory]);
+
   return (
-    <section id="projects" className="py-20 sm:py-28 bg-[#1A1A1A] text-white border-t border-white/10">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
-        {/* Boxed White Portfolio Header */}
-        <div className="text-center mb-12">
-          <h2 className="section-boxed-title-dark text-xl sm:text-2xl">PORTFOLIO</h2>
+    <section
+      id="projects"
+      className="py-16 sm:py-24 lg:py-28 bg-[#141414] text-white border-t border-white/10"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="section-boxed-title-dark text-lg sm:text-2xl">PORTFOLIO</h2>
           <SectionOrnament variant="light" />
-          <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-[#A3A3A3] mt-4">
-            Selected Production Platforms ({projectsData.length}) &bull; FlumenX &amp; Luvid
+          <p className="text-[11px] sm:text-sm font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#A1A1AA] mt-4">
+            Production Platforms ({projectsData.length}) &bull; FlumenX &amp; Luvid Technologies
           </p>
         </div>
 
-        {/* Classic Architectural Underline Filter Tabs */}
-        <div className="flex flex-wrap justify-center border-b border-white/15 mb-12 gap-2 sm:gap-6">
+        {/* Swipeable Tabs on Mobile / Centered on Desktop */}
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center border-b border-white/15 mb-8 sm:mb-12 gap-2 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0">
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-3 text-xs font-display font-bold tracking-[0.2em] uppercase transition-colors cursor-pointer border-b-2 -mb-[1px] ${
+                className={`px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs font-display font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer border-b-2 -mb-[1px] whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'border-white text-white'
-                    : 'border-transparent text-[#8F8F8F] hover:text-white'
+                    ? 'border-[#D94E28] text-white'
+                    : 'border-transparent text-[#8F8F96] hover:text-white'
                 }`}
               >
                 {cat.label}
@@ -67,49 +98,48 @@ export const ProjectsShowcaseSection: React.FC = () => {
           })}
         </div>
 
-        {/* High-Contrast Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Crisp Architectural Cards with Full-Color UI Previews */}
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group bg-[#111111] border border-white/15 hover:border-white transition-all flex flex-col justify-between overflow-hidden"
+              className="showcase-project-card group bg-[#1B1B1B] border border-white/15 hover:border-white transition-all flex flex-col justify-between overflow-hidden"
             >
-              {/* Preview Header */}
-              <div className="relative h-48 w-full overflow-hidden bg-[#000000]">
+              <div className="relative aspect-[16/10] sm:aspect-auto sm:h-52 w-full overflow-hidden bg-[#0D0D0D]">
                 {project.imageUrl && (
                   <img
                     src={project.imageUrl}
                     alt={project.name}
-                    className="w-full h-full object-cover object-top grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1B1B1B] via-transparent to-transparent opacity-85" />
 
+                {/* Sharp Architectural Tags (Not Rounded Pills) */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#000000]/90 text-white border border-white/25">
+                  <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#0D0D0D]/90 text-white border border-white/20">
                     {project.company || project.category}
                   </span>
                   {project.stats && project.stats[0] && (
-                    <span className="px-2.5 py-1 text-[10px] font-mono font-bold bg-white text-[#000000]">
+                    <span className="px-2.5 py-1 text-[10px] font-mono font-bold bg-[#D94E28] text-white">
                       {project.stats[0].value}
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="text-[11px] font-mono text-[#B5B5B5] mb-2">
+                  <div className="text-[11px] font-mono text-[#E4E4E7] mb-2">
                     {project.tagline}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white mb-3 leading-snug">
+                  <h3 className="font-display font-bold text-lg text-white mb-2.5 leading-snug">
                     {project.name}
                   </h3>
-                  <p className="text-xs text-[#CCCCCC] leading-relaxed mb-5 line-clamp-3">
+                  <p className="text-xs text-[#B8B8C0] leading-relaxed mb-5 line-clamp-3">
                     {project.description}
                   </p>
                 </div>
@@ -119,7 +149,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
                     {project.technologies.slice(0, 4).map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 text-[10px] font-mono bg-[#1D1D1D] text-[#E5E5E5] border border-white/10"
+                        className="px-2 py-0.5 text-[10px] font-mono bg-[#111111] text-[#E4E4E7] border border-white/10"
                       >
                         {tech}
                       </span>
@@ -129,7 +159,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <button
                       onClick={() => setSelectedProject(project)}
-                      className="text-xs font-display font-bold tracking-[0.15em] uppercase text-white hover:text-[#D7D7D7] flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs font-display font-bold tracking-[0.14em] uppercase text-white hover:text-[#D94E28] flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <span>Case Study</span>
                       <IconArrowUpRight size={14} />
@@ -141,9 +171,9 @@ export const ProjectsShowcaseSection: React.FC = () => {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${project.name} repository`}
-                        className="p-1.5 text-[#A3A3A3] hover:text-white transition-colors"
+                        className="p-1.5 text-[#A1A1AA] hover:text-white transition-colors"
                       >
-                        <IconGithub size={16} />
+                        <IconGithub size={15} />
                       </a>
                     )}
                   </div>
@@ -160,22 +190,22 @@ export const ProjectsShowcaseSection: React.FC = () => {
           data-lenis-prevent="true"
           data-lenis-prevent-wheel="true"
           data-lenis-prevent-touch="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#000000]/85 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto"
           onClick={() => setSelectedProject(null)}
         >
           <div
             data-lenis-prevent="true"
             data-lenis-prevent-wheel="true"
             data-lenis-prevent-touch="true"
-            className="bg-[#141414] border-2 border-white max-w-2xl w-full my-auto shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+            className="bg-[#161616] border-2 border-white max-w-2xl w-full my-auto shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 sm:p-8 border-b border-white/15 flex justify-between items-start gap-4 bg-[#000000]">
+            <div className="p-4 sm:p-7 border-b border-white/15 flex justify-between items-start gap-3 sm:gap-4 bg-[#0D0D0D]">
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B5B5B5]">
+                <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#D94E28] font-bold">
                   {selectedProject.company} &bull; {selectedProject.category}
                 </div>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+                <h3 className="font-display font-bold text-lg sm:text-2xl text-white mt-1 leading-snug">
                   {selectedProject.name}
                 </h3>
               </div>
@@ -192,15 +222,15 @@ export const ProjectsShowcaseSection: React.FC = () => {
               data-lenis-prevent="true"
               data-lenis-prevent-wheel="true"
               data-lenis-prevent-touch="true"
-              className="p-6 sm:p-8 overflow-y-auto space-y-6"
+              className="p-4 sm:p-7 overflow-y-auto space-y-5 sm:space-y-6"
               style={{ overscrollBehavior: 'contain' }}
             >
-              <p className="text-sm text-[#E5E5E5] leading-relaxed">
+              <p className="text-sm text-[#E4E4E7] leading-relaxed">
                 {selectedProject.description}
               </p>
 
-              <div className="p-4 bg-[#1D1D1D] border-l-4 border-white">
-                <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#B5B5B5] mb-1">
+              <div className="p-4 bg-[#0D0D0D] border-l-4 border-[#16A34A]">
+                <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80] font-bold mb-1">
                   Verified Production Impact
                 </h4>
                 <p className="text-sm text-white leading-relaxed">{selectedProject.impact}</p>
@@ -208,13 +238,13 @@ export const ProjectsShowcaseSection: React.FC = () => {
 
               {selectedProject.architecturePoints?.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#B5B5B5] mb-3">
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#D4D4D8] font-bold mb-3">
                     Architecture &amp; Engineering Highlights
                   </h4>
                   <ul className="space-y-2">
                     {selectedProject.architecturePoints.map((pt, i) => (
-                      <li key={i} className="text-xs font-mono text-[#E5E5E5] flex items-start gap-2">
-                        <span className="text-white font-bold">&mdash;</span>
+                      <li key={i} className="text-xs font-mono text-[#E4E4E7] flex items-start gap-2">
+                        <span className="text-[#D94E28] font-bold">&mdash;</span>
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -223,14 +253,14 @@ export const ProjectsShowcaseSection: React.FC = () => {
               )}
 
               <div>
-                <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#B5B5B5] mb-3">
+                <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#D4D4D8] font-bold mb-3">
                   Technology Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 text-xs font-mono bg-[#000000] text-white border border-white/20"
+                      className="px-2.5 py-1 text-xs font-mono bg-[#0D0D0D] text-white border border-white/20"
                     >
                       {tech}
                     </span>
@@ -239,10 +269,10 @@ export const ProjectsShowcaseSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 sm:p-6 border-t border-white/15 bg-[#000000] flex justify-end">
+            <div className="p-4 sm:p-6 border-t border-white/15 bg-[#0D0D0D] flex justify-end">
               <button
                 onClick={() => setSelectedProject(null)}
-                className="px-6 py-2.5 bg-white text-[#000000] font-display font-bold text-xs tracking-[0.2em] uppercase hover:bg-[#D7D7D7] transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-white text-[#111111] font-display font-bold text-xs tracking-[0.2em] uppercase hover:bg-[#D94E28] hover:text-white transition-colors cursor-pointer"
               >
                 Close
               </button>

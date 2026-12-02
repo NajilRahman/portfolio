@@ -4,18 +4,9 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-
-  --color-canvas-light: #D7D7D7;
-  --color-canvas-soft: #E5E5E5;
-  --color-canvas-dark: #000000;
-  --color-canvas-charcoal: #1D1D1D;
-  --color-ink-dark: #111111;
-  --color-ink-muted: #6B6B6B;
-  --color-ink-light: #FFFFFF;
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #D7D7D7;
   color: #111111;
   font-family: var(--font-sans);
@@ -24,54 +15,85 @@ html {
 body {
   background-color: #D7D7D7;
   color: #111111;
-  overflow-x: hidden;
+  /* Use clip instead of hidden so position: sticky works inside Scrolling/Storytelling sections */
+  overflow-x: clip;
 }
 
-/* Crisp Architectural Scrollbar */
+/* Crisp Editorial Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #D7D7D7;
+  background: #141414;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1D1D1D;
+  background: #404040;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #000000;
+  background: #D94E28;
 }
 
-/* Signature Diagonal Split Clip for Hero Right Black Half */
+/* Signature Diagonal Split Clip for Hero Right Panel */
 @media (min-width: 1024px) {
   .hero-diagonal-black {
-    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
 }
 
-/* Boxed Architectural Section Title (Signature Theme Element) */
+/* Boxed Architectural Section Titles — Mobile & Desktop Responsive */
 .section-boxed-title {
   display: inline-block;
-  border: 4px solid #000000;
-  padding: 0.75rem 2.5rem;
+  border: 3px solid #111111;
+  padding: 0.5rem 1.25rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #000000;
+  color: #111111;
 }
 
 .section-boxed-title-dark {
   display: inline-block;
-  border: 4px solid #FFFFFF;
-  padding: 0.75rem 2.5rem;
+  border: 3px solid #FFFFFF;
+  padding: 0.5rem 1.25rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #FFFFFF;
 }
 
-/* Accessibility: Reduced Motion Support */
+@media (min-width: 640px) {
+  .section-boxed-title,
+  .section-boxed-title-dark {
+    padding: 0.65rem 2.25rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hairline Architectural Grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

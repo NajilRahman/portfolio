@@ -60,17 +60,20 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Left+Bottom Bordered Architectural Form */}
-        <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-6 mb-16">
+        {/* Smooth Tactile Contact Form Card */}
+        <form
+          onSubmit={handleSubmit}
+          className="max-w-xl mx-auto p-5 sm:p-8 rounded-2xl bg-white/85 border border-black/10 shadow-sm space-y-4 sm:space-y-5 mb-10 sm:mb-14"
+        >
           <div>
             <input
               id="name"
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="ENTER YOUR NAME*"
+              placeholder="Your Name*"
               aria-label="Your Name"
-              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#111111] focus:border-[#D94E28] text-sm font-display font-semibold text-[#111111] placeholder-[#52525B] focus:outline-none focus:bg-white/40 transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#F7F7F8] border border-black/12 focus:border-[#D94E28] focus:ring-2 focus:ring-[#D94E28]/15 focus:bg-white text-sm font-sans font-medium text-[#111111] placeholder-[#71717A] focus:outline-none transition-all"
               required
             />
           </div>
@@ -81,9 +84,9 @@ export const ContactSection: React.FC = () => {
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="ENTER YOUR EMAIL*"
+              placeholder="Your Email Address*"
               aria-label="Your Email"
-              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#111111] focus:border-[#D94E28] text-sm font-display font-semibold text-[#111111] placeholder-[#52525B] focus:outline-none focus:bg-white/40 transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#F7F7F8] border border-black/12 focus:border-[#D94E28] focus:ring-2 focus:ring-[#D94E28]/15 focus:bg-white text-sm font-sans font-medium text-[#111111] placeholder-[#71717A] focus:outline-none transition-all"
               required
             />
           </div>
@@ -94,9 +97,9 @@ export const ContactSection: React.FC = () => {
               type="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              placeholder="PHONE NUMBER"
+              placeholder="Phone Number (Optional)"
               aria-label="Phone Number"
-              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#111111] focus:border-[#D94E28] text-sm font-display font-semibold text-[#111111] placeholder-[#52525B] focus:outline-none focus:bg-white/40 transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#F7F7F8] border border-black/12 focus:border-[#D94E28] focus:ring-2 focus:ring-[#D94E28]/15 focus:bg-white text-sm font-sans font-medium text-[#111111] placeholder-[#71717A] focus:outline-none transition-all"
             />
           </div>
 
@@ -106,34 +109,34 @@ export const ContactSection: React.FC = () => {
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="YOUR MESSAGE*"
+              placeholder="Tell me about your project, role, or requirement*"
               aria-label="Your Message"
-              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#111111] focus:border-[#D94E28] text-sm font-display font-semibold text-[#111111] placeholder-[#52525B] focus:outline-none focus:bg-white/40 transition-colors resize-none"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#F7F7F8] border border-black/12 focus:border-[#D94E28] focus:ring-2 focus:ring-[#D94E28]/15 focus:bg-white text-sm font-sans font-medium text-[#111111] placeholder-[#71717A] focus:outline-none transition-all resize-none"
               required
             />
           </div>
 
-          <div className="pt-4 text-center">
+          <div className="pt-2 text-center">
             {status === 'submitted' ? (
-              <div className="inline-block px-6 py-3 bg-[#16A34A] text-white font-mono text-xs font-bold uppercase tracking-wider">
+              <div className="inline-block px-6 py-3 rounded-xl bg-[#16A34A] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-xs">
                 {submitNote}
               </div>
             ) : (
               <button
                 type="submit"
-                className="px-10 py-3 border-x-4 border-[#111111] font-display font-bold text-xs tracking-[0.25em] uppercase text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-[#111111] font-display font-bold text-xs tracking-[0.2em] uppercase text-white hover:bg-[#D94E28] transition-all duration-300 shadow-sm cursor-pointer"
               >
-                {status === 'submitting' ? 'OPENING...' : 'SUBMIT'}
+                {status === 'submitting' ? 'Sending...' : 'Send Message'}
               </button>
             )}
           </div>
         </form>
 
         {/* Direct Contact Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10 border-t border-black/15 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-8 border-t border-black/10 text-xs">
           <a
             href={`mailto:${profileData.email}`}
-            className="p-4 bg-[#EFEFEF] border border-black/15 hover:border-[#EA4335] flex items-center gap-3 transition-colors"
+            className="p-4 rounded-2xl bg-white/85 border border-black/10 hover:border-[#EA4335] shadow-xs hover:shadow-md flex items-center gap-3 transition-all duration-300"
           >
             <IconMail size={18} className="text-[#EA4335] shrink-0" />
             <div className="min-w-0">
@@ -144,7 +147,7 @@ export const ContactSection: React.FC = () => {
 
           <a
             href={`tel:${profileData.phone}`}
-            className="p-4 bg-[#EFEFEF] border border-black/15 hover:border-[#16A34A] flex items-center gap-3 transition-colors"
+            className="p-4 rounded-2xl bg-white/85 border border-black/10 hover:border-[#16A34A] shadow-xs hover:shadow-md flex items-center gap-3 transition-all duration-300"
           >
             <IconPhone size={18} className="text-[#16A34A] shrink-0" />
             <div>
@@ -153,7 +156,7 @@ export const ContactSection: React.FC = () => {
             </div>
           </a>
 
-          <div className="p-4 bg-[#EFEFEF] border border-black/15 flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-white/85 border border-black/10 shadow-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <IconMapPin size={18} className="text-[#2563EB] shrink-0" />
               <div className="min-w-0">
@@ -167,7 +170,7 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="p-1.5 bg-[#181717] text-white hover:opacity-80"
+                className="p-2 rounded-lg bg-[#181717] text-white hover:opacity-85 transition-opacity"
               >
                 <IconGithub size={14} />
               </a>
@@ -176,7 +179,7 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="p-1.5 bg-[#0A66C2] text-white hover:opacity-80"
+                className="p-2 rounded-lg bg-[#0A66C2] text-white hover:opacity-85 transition-opacity"
               >
                 <IconLinkedin size={14} />
               </a>
@@ -185,7 +188,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Portfolio CV Download Bar */}
-        <div className="mt-6 p-4 sm:p-5 bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-5 sm:mt-6 p-4 sm:p-6 rounded-2xl bg-[#111111] text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D94E28] font-bold">
               Updated Dec. 2026 &bull; FlumenX &amp; Luvid Technologies
@@ -199,14 +202,14 @@ export const ContactSection: React.FC = () => {
               href="/NAJIL_RAHMAN_PM_2Page.pdf"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2.5 sm:py-2 border border-white/30 text-xs font-display font-bold uppercase tracking-wider text-center text-white hover:bg-white hover:text-[#111111] transition-colors"
+              className="px-4 py-2.5 sm:py-2 rounded-xl border border-white/25 text-xs font-display font-bold uppercase tracking-wider text-center text-white hover:bg-white hover:text-[#111111] transition-colors"
             >
               Preview CV
             </a>
             <a
               href="/NAJIL_RAHMAN_PM_2Page.pdf"
               download="Najil_Rahman_PM_CV.pdf"
-              className="px-4 py-2.5 sm:py-2 bg-[#D94E28] text-white text-xs font-display font-bold uppercase tracking-wider text-center hover:bg-[#B93D1B] transition-colors"
+              className="px-4 py-2.5 sm:py-2 rounded-xl bg-[#D94E28] text-white text-xs font-display font-bold uppercase tracking-wider text-center hover:bg-[#B93D1B] transition-colors"
             >
               Download CV
             </a>

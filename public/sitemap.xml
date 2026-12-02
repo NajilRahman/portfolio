@@ -2,34 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://najilrahman.com/</loc>
+    <loc>https://netlify.app</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://najilrahman.com/images/masters_expo.png</image:loc>
+      <image:loc>https://netlify.appimages/masters_expo.png</image:loc>
       <image:title>Masters Expo &amp; Solar Expo Event System — Najil Rahman P M, Kozhikode, Kerala</image:title>
       <image:caption>Live event QR registration and check-in system scanning 20,000+ Solar Expo attendees across 3 days with 15+ event staff</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://najilrahman.com/images/worksphere.png</image:loc>
+      <image:loc>https://netlify.appimages/worksphere.png</image:loc>
       <image:title>Enterprise ERP &amp; Payroll Engine (150,000+ Employees) — Najil Rahman P M</image:title>
       <image:caption>High-throughput payroll and double-entry accounting platforms built in Kozhikode and Thiruvananthapuram, Kerala</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://najilrahman.com/images/susrutha.png</image:loc>
+      <image:loc>https://netlify.appimages/susrutha.png</image:loc>
       <image:title>Susrutha Healthcare CMS &amp; Patient Portal — Najil Rahman P M</image:title>
       <image:caption>Enterprise Next.js and Express healthcare CMS hosted on Linux VPS with Nginx and PM2</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://najilrahman.com/llms.txt</loc>
+    <loc>https://netlify.appllms.txt</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://najilrahman.com/llms-full.txt</loc>
+    <loc>https://netlify.appllms-full.txt</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

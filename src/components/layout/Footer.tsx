@@ -1,6 +1,6 @@
 import React from 'react';
 import { profileData } from '../../data/portfolioData';
-import { IconChevronDown } from '../ui/MinimalIcons';
+import { IconGithub, IconLinkedin, IconMail, IconPhone } from '../ui/MinimalIcons';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -8,22 +8,66 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-12 border-t border-[#222227] relative z-10 font-mono text-xs text-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-          &copy; {new Date().getFullYear()} {profileData.name} &bull; IT Team Lead & Senior Web Developer @ FlumenX
+    <footer className="py-12 bg-[#1A1A1A] text-white border-t border-white/10">
+      <div className="max-w-[1140px] mx-auto px-6 sm:px-10 flex flex-col items-center text-center gap-6">
+        <button
+          onClick={scrollToTop}
+          className="group flex flex-col items-center gap-2 text-xs font-display font-bold tracking-[0.25em] uppercase text-white hover:text-[#D7D7D7] transition-colors cursor-pointer"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            className="group-hover:-translate-y-1 transition-transform"
+          >
+            <polyline points="17 11 12 6 7 11" />
+            <polyline points="17 18 12 13 7 18" />
+          </svg>
+          <span>BACK TO TOP</span>
+        </button>
+
+        <div className="flex items-center gap-4">
+          <a
+            href={`mailto:${profileData.email}`}
+            aria-label="Email"
+            className="w-9 h-9 border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+          >
+            <IconMail size={16} />
+          </a>
+          <a
+            href={profileData.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="w-9 h-9 border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+          >
+            <IconGithub size={16} />
+          </a>
+          <a
+            href={profileData.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="w-9 h-9 border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+          >
+            <IconLinkedin size={16} />
+          </a>
+          <a
+            href={`tel:${profileData.phone}`}
+            aria-label="Phone"
+            className="w-9 h-9 border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+          >
+            <IconPhone size={16} />
+          </a>
         </div>
 
-        <div className="flex items-center gap-6">
-          <span>Handcrafted Luxury Portfolio</span>
-          <button
-            onClick={scrollToTop}
-            className="hover:text-[#7C5CFF] transition-colors cursor-pointer flex items-center gap-1 font-bold text-white bg-[#18181B] border border-[#27272A] px-4 py-2 rounded-xl shadow-lg hover:border-[#7C5CFF]/60"
-          >
-            <span>Back to top</span>
-            <IconChevronDown size={14} className="rotate-180 text-[#7C5CFF]" />
-          </button>
-        </div>
+        <p className="text-xs font-mono text-[#B5B5B5]">
+          &copy;{new Date().getFullYear()} {profileData.name} &bull; Senior Full-Stack Developer in
+          Kozhikode, Kerala, India &bull; IT Team Lead @ FlumenX
+        </p>
       </div>
     </footer>
   );

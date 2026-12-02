@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profileData } from '../../data/portfolioData';
+import { MonogramLogo } from '../ui/ArchitecturalDivider';
 import { soundFx } from '../../utils/soundEffects';
 
 interface HeaderNavProps {
@@ -9,22 +9,15 @@ interface HeaderNavProps {
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleToggleSound = () => {
-    const mutedState = soundFx.toggleMute();
-    setIsMuted(mutedState);
-    if (!mutedState) soundFx.playClick();
-  };
 
   const handleNavClick = (sectionId: string) => {
     soundFx.playClick();
@@ -32,46 +25,51 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
   };
 
   const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
+    { id: 'about', label: 'About me' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'projects', label: 'Portfolio' },
     { id: 'experience', label: 'Experience' },
-    { id: 'skills', label: 'Tech Stack' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'faq', label: 'FAQ' },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#0B0B0C]/85 backdrop-blur-md border-b border-[#222227] py-3 sm:py-4 shadow-xl'
-          : 'bg-transparent py-4 sm:py-8'
+          ? 'bg-[#000000]/95 backdrop-blur-md border-b border-white/15 py-3.5 shadow-xl'
+          : 'bg-transparent py-5 lg:py-7'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-10 flex items-center justify-between">
-        
-        {/* Brand Mark */}
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 flex items-center justify-between">
+        {/* Top-Left Monogram Mark */}
         <button
           onClick={() => handleNavClick('hero')}
           onMouseEnter={() => soundFx.playHover()}
-          className="group flex items-center gap-2.5 sm:gap-3 cursor-pointer text-left"
+          className="flex items-center gap-3 cursor-pointer group text-left"
+          aria-label="Back to top — Najil Rahman"
         >
-          <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#121214] border border-[#222227] flex items-center justify-center font-display font-bold text-xs sm:text-sm text-white group-hover:border-[#7C5CFF] transition-colors">
-            NR
-          </span>
-          <div>
-            <div className="font-display font-bold text-xs sm:text-sm tracking-tight text-white">
-              {profileData.name}
+          <MonogramLogo
+            size={38}
+            className={`transition-colors ${
+              isScrolled
+                ? 'text-white group-hover:text-[#D7D7D7]'
+                : 'text-white lg:text-[#000000] group-hover:opacity-75'
+            }`}
+          />
+          {isScrolled && (
+            <div className="hidden sm:block">
+              <div className="font-display font-bold text-xs tracking-wider uppercase text-white">
+                Najil Rahman
+              </div>
+              <div className="text-[10px] font-mono text-[#A3A3A3]">
+                Kozhikode • FlumenX IT Lead
+              </div>
             </div>
-            <div className="text-[10px] sm:text-[11px] font-mono text-[#E4E4E7] flex items-center gap-1 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7C5CFF] animate-pulse" />
-              IT Team Lead @ FlumenX
-            </div>
-          </div>
+          )}
         </button>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6">
+        {/* Top-Right Navigation + White Pill CONTACT ME CTA */}
+        <nav className="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Primary Navigation">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -79,49 +77,34 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
                 onMouseEnter={() => soundFx.playHover()}
-                className={`px-3 py-1.5 text-sm font-medium transition-all relative cursor-pointer ${
-                  isActive ? 'text-white font-bold' : 'text-[#E4E4E7] hover:text-white'
+                className={`text-sm font-semibold tracking-wide transition-all relative cursor-pointer ${
+                  isActive ? 'text-white' : 'text-white/85 hover:text-white'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#7C5CFF]" />
+                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-white" />
                 )}
               </button>
             );
           })}
-        </nav>
-
-        {/* Action Controls: Audio Toggle + Contact CTA */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Audio Mute/Unmute Button */}
-          <button
-            onClick={handleToggleSound}
-            onMouseEnter={() => soundFx.playHover()}
-            className="p-2 rounded-full border border-[#222227] bg-[#121214] text-[#E4E4E7] hover:text-[#7C5CFF] hover:border-[#7C5CFF] transition-colors cursor-pointer"
-            title={isMuted ? 'Unmute Sound Effects' : 'Mute Sound Effects'}
-          >
-            {isMuted ? (
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-              </svg>
-            ) : (
-              <svg className="w-4 h-4 text-[#7C5CFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-              </svg>
-            )}
-          </button>
 
           <button
             onClick={() => handleNavClick('contact')}
             onMouseEnter={() => soundFx.playHover()}
-            className="text-[11px] sm:text-xs font-mono tracking-wider uppercase px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-[#222227] bg-[#121214] text-white font-bold hover:border-[#7C5CFF] hover:text-[#7C5CFF] transition-colors cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-white text-[#000000] font-display font-bold text-xs tracking-wider uppercase hover:bg-[#D7D7D7] transition-colors cursor-pointer shadow-md"
           >
-            Contact
+            CONTACT ME
           </button>
-        </div>
+        </nav>
 
+        {/* Mobile Quick Contact CTA */}
+        <button
+          onClick={() => handleNavClick('contact')}
+          className="md:hidden px-4 py-2 rounded-full bg-white text-[#000000] font-display font-bold text-[11px] tracking-wider uppercase cursor-pointer"
+        >
+          Contact
+        </button>
       </div>
     </header>
   );

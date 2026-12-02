@@ -4,25 +4,25 @@ import trackpiLogo from '../assets/trackpi-logo.png';
 
 export const profileData: ProfileData = {
   name: "Najil Rahman P M",
-  title: "IT Team Lead & Senior Web Developer",
+  title: "IT Team Lead & Senior Full-Stack Developer",
   company: "FlumenX",
-  location: "Kerala, India",
-  availability: "IT Team Lead & Senior Web Developer @ FlumenX • Open for High-Impact Software Engineering Roles",
+  location: "Kozhikode (Calicut) & Thiruvananthapuram, Kerala, India",
+  availability: "Senior Full-Stack Web Developer in Kozhikode, Kerala • IT Team Lead @ FlumenX",
   email: "najilrahmanpm@gmail.com",
   phone: "+91 9048649412",
   github: "https://github.com/NajilRahman",
   linkedin: "https://linkedin.com/in/najilrahmanpm",
   whatsapp: "https://wa.me/919048649412",
   bio: [
-    "I am the IT Team Lead & Senior Web Developer at FlumenX, specializing in architecting high-throughput full-stack platforms, cloud server infrastructure (Linux VPS, Nginx, PM2), and zero-trust security layers.",
-    "As IT Team Lead at FlumenX, I direct core web engineering and infrastructure, building enterprise solutions like the Masters Expo Campaign Command Center and SUSRUTHA Healthcare CMS while managing production Linux VPS cloud hosting.",
-    "Over my career across FlumenX, Luvid Technologies, Track Pi, and Luminar Technolab, I've constructed statutory calculation engines for 150,000+ employees, zero-trust WebAuthn passkey security layers, and scalable cloud architectures."
+    "I am Najil Rahman P M, a Senior Full-Stack Web Developer from Kozhikode (Calicut), Kerala, India, and IT Team Lead at FlumenX in Thiruvananthapuram—leading a 3–5 member engineering team across Next.js, React Native, MERN stack, AI systems, and Linux VPS infrastructure.",
+    "At FlumenX, I direct architecture, task allocation, hosting, and production launches across 7+ live platforms—including the Masters & Solar Expo Event System (20,000+ attendees scanned on-site across 3 days with 15+ entry staff), FlumenX Employee Portal (ERP & Double-Entry Accounting), FLOXA Universe, Susrutha Healthcare CMS, and Devi Motors.",
+    "Across Kozhikode, Thiruvananthapuram, and pan-India projects at FlumenX, Luvid Technologies, Track Pi, and Luminar Technolab, I have scaled statutory payroll for 150,000+ employees, engineered WebAuthn zero-trust security, and driven Technical SEO, AEO, and GEO visibility."
   ],
   metrics: [
-    { label: "Active Employees Processed", value: "150K+", detail: "High-volume monthly statutory compliance & payroll processing" },
-    { label: "Request Throughput Boost", value: "+65%", detail: "Achieved via CPU-aware Node.js worker clustering & Redis cache" },
-    { label: "Duplicate Code Reduction", value: "40%", detail: "Built shared core engines & reusable controller modules" },
-    { label: "Linux VPS Uptime", value: "99.9%", detail: "Configured Nginx reverse proxies, PM2 cluster, and SSL/TLS security" }
+    { label: "Employees Payroll Scale", value: "150K+", detail: "Monthly statutory PF/ESI/OT computation engine at Luvid Technologies" },
+    { label: "Solar Expo Live Scans", value: "20K+", detail: "3-day on-site QR entry & 15+ staff coordination at FlumenX" },
+    { label: "Live FlumenX Platforms", value: "7+", detail: "Enterprise ERP, SaaS, healthcare & client systems hosted on Linux VPS" },
+    { label: "Throughput & Code Reuse", value: "+65%", detail: "Worker-cluster throughput gain & 40% less duplicate logic" }
   ],
   education: {
     degree: "Bachelor of Science (B.Sc.)",
@@ -34,6 +34,181 @@ export const profileData: ProfileData = {
 };
 
 export const projectsData: Project[] = [
+  {
+    id: "masters-expo",
+    name: "Masters Expo & Solar Expo — Live Event Management System",
+    company: "FlumenX",
+    category: "enterprise",
+    tagline: "20,000+ Attendees Scanned Across 3 Days · 15+ Entry Staff Coordinated On-Site",
+    description: "End-to-end event registration, QR badge generation, and real-time Campaign Command Center powering FlumenX's Masters Expo and the 3-day Solar Expo. Built with the MERN + Next.js stack (Next.js 14, React, Express.js, Node.js, MongoDB, TypeScript, Socket.IO, QR Code & PDF pipelines). Stayed on-site throughout all 3 days of the Solar Expo to run live entry software operations and coordinate 15+ event staff.",
+    technologies: ["Next.js 14", "React", "Express.js", "Node.js", "MongoDB", "TypeScript", "Socket.IO", "QR Code", "PDFKit", "Linux VPS"],
+    impact: "Scanned and managed 20,000+ live expo attendees across 3 days with instant QR badge generation while coordinating software reliability and 15+ entry gate staff.",
+    architecturePoints: [
+      "3-day on-site software command and coordination of 15+ entry checkpoint staff scanning 20,000+ visitors",
+      "MERN + Next.js visitor/exhibitor registration and instant QR badge & PDF generation pipeline",
+      "Real-time Socket.IO Campaign Command Center with RBAC guards, Zustand state, and KPI tracking"
+    ],
+    iconName: "LayoutDashboard",
+    imageUrl: "/images/masters_expo.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: true,
+    stats: [
+      { label: "Attendees Scanned", value: "20,000+" },
+      { label: "On-Site Ops", value: "3 Days · 15+ Staff" }
+    ]
+  },
+  {
+    id: "flumenx-employee-portal",
+    name: "FlumenX Employee Portal (ERP, HRMS & Double-Entry Accounting)",
+    company: "FlumenX",
+    category: "enterprise",
+    tagline: "Unified ERP, Formula Payroll, Double-Entry Accounting & Live Field Tracking",
+    description: "Production internal operating platform engineered at FlumenX combining a full double-entry accounting engine (chart of accounts, journal entries, AP/AR, vendor payments, payroll accounting), formula-driven payroll and attendance computation, geofenced GPS field tracking with MapLibre GL and Turf.js, and real-time Socket.IO chat and WebRTC meetings.",
+    technologies: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Socket.IO", "MapLibre GL", "Turf.js", "PDFKit", "XLSX"],
+    impact: "Unified FlumenX's internal HR, payroll, attendance, GPS field tracking, client deliverables, and double-entry financial accounting into a single RBAC-secured production portal.",
+    architecturePoints: [
+      "Double-entry accounting engine with automated journal posting, AP/AR ledgers, and payroll accounting sync",
+      "Real-time Socket.IO services for WebRTC meetings, chat, and geofenced GPS field tracking via Turf.js & MapLibre GL",
+      "Granular role- and scope-based permission resolvers, CSRF middleware, and automated PDF/Excel reporting"
+    ],
+    iconName: "LayoutDashboard",
+    imageUrl: "/images/worksphere.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: true,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Scope", value: "ERP + Accounting" }
+    ]
+  },
+  {
+    id: "floxa-universe",
+    name: "FLOXA Universe (Web, Mobile App & Gemini AI Platform)",
+    company: "FlumenX",
+    category: "saas",
+    tagline: "Multi-Tenant Brand SaaS across Next.js, React Native Expo & Gemini AI",
+    description: "Multi-platform brand identity and client collaboration suite engineered at FlumenX spanning a Next.js 16 / React 19 web portal, a Superadmin console, and a React Native (Expo) mobile application backed by Express.js, TypeScript, and MongoDB Replica Sets. Integrates Google Gemini AI workflows, WebSocket/WebRTC voice/video signaling, Razorpay payments, and automated PDFKit agreements.",
+    technologies: ["Next.js 16", "React 19", "React Native (Expo)", "Express.js", "TypeScript", "MongoDB Replica Set", "Google Gemini AI", "WebRTC", "Razorpay", "PDFKit"],
+    impact: "Delivered a unified cross-platform SaaS experience connecting clients, consultants, and superadmins with AI-assisted discovery, real-time support calls, and ACID-safe billing.",
+    architecturePoints: [
+      "Multi-model Google Gemini AI service with encrypted API key storage and timeout fallback resilience",
+      "Cross-platform React Native (Expo) mobile app with secure token storage, push notifications, and WebRTC calls",
+      "MongoDB Replica Set multi-document ACID transactions, Razorpay webhook verification, and portal CSRF guards"
+    ],
+    iconName: "Layers",
+    imageUrl: "/images/sso_gateway.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: true,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Platforms", value: "Web + Expo Mobile" }
+    ]
+  },
+  {
+    id: "devi-motors",
+    name: "Devi Motors — Automated GST Invoicing & Quotation Monorepo",
+    company: "FlumenX",
+    category: "fintech",
+    tagline: "Monorepo Financial Billing, CGST/SGST/IGST Engine & Puppeteer PDF Suite",
+    description: "Production invoice, quotation, and customer management monorepo built at FlumenX with Next.js 14, Express.js, TypeScript, MongoDB, and a shared calculation workspace. Automates pre-GST billing, intra-state CGST/SGST and inter-state IGST splits, concurrency-safe atomic $inc document numbering, and Puppeteer-rendered branded PDF generation.",
+    technologies: ["Next.js 14", "Express.js", "TypeScript", "MongoDB", "Puppeteer", "Recharts", "Zod", "Tailwind CSS"],
+    impact: "Replaced manual invoice and quotation preparation with a live, concurrency-safe GST billing workflow featuring real-time payment dashboards.",
+    architecturePoints: [
+      "Shared TypeScript workspace enforcing consistent CGST/SGST/IGST math and Indian currency word formatting",
+      "Concurrency-safe MongoDB atomic $inc sequence counters for sequential financial-year invoice & quotation IDs",
+      "Headless Puppeteer PDF rendering pipeline producing branded tax invoices and proposal quotations"
+    ],
+    iconName: "ShieldCheck",
+    imageUrl: "/images/masters_expo.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: true,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Domain", value: "GST FinTech" }
+    ]
+  },
+  {
+    id: "welgate-lifestyle",
+    name: "Welgate Lifestyle — Multi-Category E-Commerce & Grocery Platform",
+    company: "FlumenX",
+    category: "ecommerce",
+    tagline: "Next.js Storefront, Express/TypeScript & Django Architecture with Live Tracking",
+    description: "Full-stack e-commerce and grocery delivery platform engineered at FlumenX combining a Next.js storefront, Express.js/TypeScript APIs alongside Django 4.2 services, Firebase Admin auth sync, Razorpay checkout, Socket.IO real-time order tracking, pincode/distance delivery fee calculation, and PDFMake/ExcelJS reporting.",
+    technologies: ["Next.js", "Express.js", "TypeScript", "Django", "MongoDB", "Razorpay", "Firebase Admin", "Socket.IO"],
+    impact: "Powered live product, grocery, coupon, pincode serviceability, distance-based delivery pricing, and real-time order tracking workflows in production.",
+    architecturePoints: [
+      "Real-time Socket.IO order status tracking and dynamic serviceable-pincode / distance delivery fee calculation",
+      "Razorpay payment workflows, coupon validation, cancellation requests, and automated PDF/Excel billing",
+      "Firebase Admin user synchronization bridged across Node.js/TypeScript and Django service layers"
+    ],
+    iconName: "ShoppingBag",
+    imageUrl: "/images/susrutha.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: true,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Domain", value: "E-Commerce" }
+    ]
+  },
+  {
+    id: "flumenx-helm",
+    name: "FlumenX Helm — Executive Cockpit & Dynamic Team Portals",
+    company: "FlumenX",
+    category: "enterprise",
+    tagline: "Executive Command Center with OAuth Integrations & AI Morning Briefs",
+    description: "Private full-stack executive operating system built with Next.js 14 App Router, TypeScript, MongoDB, and Tailwind CSS. Features zero-login `/portal/[slug]` team portals, real-time approval queues, AES-256 encrypted browser-configured Google Workspace & Microsoft 365 OAuth integrations, and Gemini/Claude AI executive briefs.",
+    technologies: ["Next.js 14", "TypeScript", "MongoDB", "JWT", "AES-256 Encryption", "Google/Microsoft OAuth", "Gemini / Claude AI", "PM2", "Nginx"],
+    impact: "Centralized executive approvals, team tasks, financial alerts, and multi-provider mail/calendar OAuth integrations into a unified command cockpit.",
+    architecturePoints: [
+      "AES-256 encrypted storage in MongoDB for Google Workspace, Microsoft 365 OAuth, and AI provider keys",
+      "Dynamic slug-based team micro-portals with granular permissions and real-time approval triage",
+      "Configured for Ubuntu Linux VPS deployment with PM2 cluster mode, Nginx reverse proxy, and Let's Encrypt SSL"
+    ],
+    iconName: "Server",
+    imageUrl: "/images/masters_expo.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: false,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Security", value: "AES-256 + OAuth" }
+    ]
+  },
+  {
+    id: "flumenx-vibe-world",
+    name: "FlumenX Vibe World — 3D Multiplayer Virtual Office",
+    company: "FlumenX",
+    category: "saas",
+    tagline: "Real-Time 3D Collaboration Space with Colyseus, Rapier Physics & LiveKit",
+    description: "Interactive 3D virtual office engineered with React Three Fiber, Three.js, and Rapier 3D physics on the client, paired with a Fastify + Colyseus WebSocket multiplayer state server, MongoDB, and LiveKit WebRTC spatial audio/video rooms.",
+    technologies: ["React", "Three.js", "React Three Fiber", "Rapier Physics", "Fastify", "Colyseus", "LiveKit WebRTC", "Zustand", "MongoDB"],
+    impact: "Built a low-latency multiplayer 3D office prototype enabling real-time avatar movement, physics collisions, and LiveKit voice/video collaboration.",
+    architecturePoints: [
+      "Fastify + Colyseus room state synchronization with shared TypeScript schema contracts",
+      "React Three Fiber 3D scene rendering with Rapier physics engine and Meshoptimizer asset compression",
+      "LiveKit Server & Client SDK integration for real-time WebRTC audio/video rooms"
+    ],
+    iconName: "Users",
+    imageUrl: "/images/sso_gateway.png",
+    demoUrl: "#",
+    sourceUrl: "https://github.com/NajilRahman",
+    isPrivate: true,
+    featured: false,
+    stats: [
+      { label: "Company", value: "FlumenX" },
+      { label: "Engine", value: "R3F + Colyseus" }
+    ]
+  },
   {
     id: "sass-ecommerce",
     name: "Multi-Tenant SaaS E-Commerce Platform",
@@ -336,43 +511,18 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    id: "masters-expo",
-    name: "Real-Time Event Marketing & Campaign Command Center (CMS)",
-    company: "FlumenX",
-    category: "enterprise",
-    tagline: "Real-Time Operations & Campaign Command Platform (FlumenX)",
-    description: "Real-time event marketing & campaign management operations center engineered at FlumenX using Next.js 14 and Express. Features real-time Socket.IO synchronization, multi-tier role-based page/menu authorization rules, deliverable task workflows, and live KPI/budget analytics.",
-    technologies: ["Next.js 14", "React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Linux VPS", "Nginx", "PM2"],
-    impact: "Streamlined live event operations for FlumenX clients with real-time push alerts, dynamic campaign KPI tracking, and permission-controlled asset workflows deployed on production Linux VPS servers.",
-    architecturePoints: [
-      "Socket.IO WebSocket engine for sub-100ms multi-client state syncing",
-      "Dynamic RBAC menu guard system parsing JWT claims per request route",
-      "Deployed on production Linux VPS with Nginx reverse proxy & PM2 process clustering"
-    ],
-    iconName: "LayoutDashboard",
-    imageUrl: "/images/masters_expo.png",
-    demoUrl: "#",
-    sourceUrl: "https://github.com/NajilRahman",
-    isPrivate: true,
-    featured: true,
-    stats: [
-      { label: "Company", value: "FlumenX" },
-      { label: "Sync Speed", value: "<100ms" }
-    ]
-  },
-  {
     id: "susrutha",
-    name: "Enterprise Healthcare CMS & Inpatient Patient Portal",
+    name: "Susrutha Hospital Platform — Healthcare CMS & Patient Portal",
     company: "FlumenX",
     category: "healthcare",
-    tagline: "Research Hospital Operating Engine & Inpatient Patient Portal (FlumenX)",
-    description: "Enterprise hospital management platform & patient web engine engineered at FlumenX for a 40-bed research-backed hospital. Features multi-branch OPD slot booking, tele-consultation workflows, Panchakarma therapy catalog, and a full-featured CMS admin panel with automated media processing pipelines.",
-    technologies: ["Node.js", "Express.js", "TypeScript", "MongoDB", "Next.js 14", "React", "Sharp", "Zod", "Linux VPS", "Nginx"],
-    impact: "Digitized inpatient inquiries, Panchakarma care package workflows, and multi-branch doctor schedules with automated video/image compression pipelines hosted on Linux VPS cloud servers.",
+    tagline: "Multi-Branch Hospital Web Engine, NextAuth CMS & Production VPS Stack",
+    description: "Enterprise hospital management platform and patient web portal engineered at FlumenX with Next.js 14, NextAuth, React Query, Express.js, TypeScript, and MongoDB. Features multi-branch OPD slot booking, doctor schedules, Swagger/OpenAPI docs, Winston logging, Sharp/FFmpeg media compression, and technical SEO/AEO/GEO.",
+    technologies: ["Next.js 14", "NextAuth", "React Query", "Express.js", "TypeScript", "MongoDB", "Swagger", "Winston", "FFmpeg", "Sharp", "Linux VPS", "Nginx", "PM2"],
+    impact: "Digitized multi-branch OPD appointments, Panchakarma therapy catalogs, and rich media CMS workflows with automated image/video compression hosted on Linux VPS.",
     architecturePoints: [
-      "Sharp-powered background worker for non-blocking image asset compression",
-      "Multi-branch time-slot concurrency locks preventing double-booking",
-      "Hosted on Linux VPS with automated SSL/TLS certificate renewals & Nginx routing"
+      "Hardened Express/TypeScript API with Swagger/OpenAPI docs, Winston logging, Helmet, and rate-limiting",
+      "Automated Sharp image and FFmpeg video optimization pipelines alongside NextAuth & React Query CMS",
+      "Hosted on Linux VPS with Nginx reverse proxy, PM2 process management, SSL/TLS, and SEO/AEO/GEO markup"
     ],
     iconName: "Stethoscope",
     imageUrl: "/images/susrutha.png",
@@ -382,7 +532,7 @@ export const projectsData: Project[] = [
     featured: true,
     stats: [
       { label: "Company", value: "FlumenX" },
-      { label: "Capacity", value: "40 Beds" }
+      { label: "Status", value: "Live Production" }
     ]
   }
 ];
@@ -391,26 +541,27 @@ export const experienceData: Position[] = [
   {
     company: "FlumenX",
     role: "IT Team Lead & Senior Web Developer",
-    location: "Kerala, India",
-    period: "July 2026 – Present",
+    location: "Thiruvananthapuram, Kerala, India",
+    period: "Jul. 2026 – Present",
     isCurrent: true,
     logoBadge: "FLUMENX",
     logoUrl: flumenxLogo,
-    summary: "Serving as IT Team Lead & Senior Web Developer, directing engineering team operations, web architecture, full-stack application development, and production Linux VPS server hosting infrastructure (Nginx, PM2, SSL/TLS, reverse proxies) for enterprise clients.",
+    summary: "Serving as IT Team Lead & Senior Web Developer, leading a 3–5 member engineering team across system architecture, task allocation, full-stack web & mobile development, SEO/AEO/GEO, and complete production Linux VPS hosting infrastructure.",
     highlights: [
-      "Directed IT team engineering workflows, architecture decisions, code reviews, and production server deployments across client initiatives at FlumenX.",
-      "Architected and deployed enterprise platforms including the Masters Expo Campaign Command Center (Next.js 14, Express, Socket.IO) and SUSRUTHA Healthcare CMS & Patient Portal (Node.js, Express, MongoDB, Sharp).",
-      "Configured production Linux VPS server hosting environments, setting up Nginx reverse proxy routing, PM2 cluster process management, SSL/TLS security certificates, and UFW firewall rules.",
-      "Spearheaded senior web engineering standards, automated deployment pipelines, and high-performance frontend/backend architectures across client projects.",
-      "Optimized cloud server memory management, database indexing, and domain DNS routing to maintain 99.9% uptime and zero-downtime deployments."
+      "Lead a 3–5 member engineering team across system architecture, sprint task allocation, code reviews, and end-to-end delivery of 7+ live production platforms including FlumenX Employee Portal, FLOXA Universe, Susrutha Healthcare CMS, Devi Motors, and Welgate Lifestyle.",
+      "Built and operated the Masters Expo / Solar Expo event registration, QR badge, and command platform (Next.js, Express.js, MongoDB, TypeScript, Socket.IO), scanning and managing 20,000+ attendees live across 3 days while directing software operations and coordinating 15+ entry staff.",
+      "Architected full-stack web, mobile, and AI-enabled applications using Next.js (14–16 App Router), React 19, React Native (Expo), Express.js, TypeScript, and MongoDB Replica Sets with Google Gemini AI, Razorpay, and WebRTC/Socket.IO integrations.",
+      "Engineered core enterprise modules featuring double-entry accounting engines, formula-driven payroll processing, geofenced GPS field tracking, NextAuth/RBAC security guards, and automated Puppeteer/PDFKit document pipelines.",
+      "Manage entire production Linux VPS hosting and deployments across Ubuntu servers, configuring Nginx reverse proxies, PM2 cluster process management, SSL/TLS certificates, Cloudflare DNS routing, and production MongoDB instances.",
+      "Implemented technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) using JSON-LD structured data, dynamic sitemaps, robots.txt, llms.txt, Google Search Console, and Search Analytics while standardizing Swagger/OpenAPI, Winston, and Zod."
     ],
-    skillsUsed: ["IT Team Leadership", "Next.js 14", "Express.js", "TypeScript", "MongoDB", "Linux VPS", "Nginx", "PM2", "Socket.IO", "SSL/TLS", "Sharp"]
+    skillsUsed: ["IT Team Leadership", "Next.js 14–16", "React Native (Expo)", "MERN Stack", "Express.js", "TypeScript", "MongoDB Replica Sets", "Google Gemini AI", "Socket.IO / WebRTC", "Linux VPS", "Nginx", "PM2", "SEO / AEO / GEO"]
   },
   {
     company: "Luvid Technologies",
     role: "Junior Software Engineer",
     location: "Kozhikode, Kerala, India",
-    period: "Jan. 2025 – June 2026",
+    period: "Jan. 2025 – Jun. 2026",
     isCurrent: false,
     logoBadge: "LUVID",
     logoUrl: "https://www.luvid.in/assets/LUVID-LOGO-DoqVVSWo.png",
@@ -469,8 +620,10 @@ export const skillCategoriesData: SkillCategory[] = [
       { name: "TypeScript", level: "Expert", usage: "Strict type safety across backend services & Zod runtime validation", logoSlug: "typescript" },
       { name: "JavaScript (ESNext)", level: "Expert", usage: "Asynchronous I/O, event loops, stream processing & buffers", logoSlug: "javascript" },
       { name: "REST APIs", level: "Expert", usage: "Clean API contract design with Swagger/OpenAPI documentation", logoSlug: "postman" },
-      { name: "Socket.IO", level: "Advanced", usage: "Sub-100ms real-time WebSocket state synchronization for Masters Expo", logoSlug: "socketdotio" },
-      { name: "Mongoose & Aggregation", level: "Expert", usage: "Complex multi-stage aggregation pipelines for stock & payroll analytics", logoSlug: "mongodb" }
+      { name: "Socket.IO & WebRTC", level: "Advanced", usage: "Real-time chat, WebRTC video/voice signaling, and live GPS tracking", logoSlug: "socketdotio" },
+      { name: "Fastify & node-cron", level: "Advanced", usage: "Low-overhead real-time servers & scheduled background automation jobs", logoSlug: "fastify" },
+      { name: "Mongoose & Aggregation", level: "Expert", usage: "Complex multi-stage aggregation pipelines, Replica Sets & double-entry ledgers", logoSlug: "mongodb" },
+      { name: "Swagger, Winston & Zod", level: "Expert", usage: "OpenAPI contract docs, structured logging, and strict runtime schema validation", logoSlug: "swagger" }
     ]
   },
   {
@@ -494,9 +647,9 @@ export const skillCategoriesData: SkillCategory[] = [
     iconName: "Shield",
     items: [
       { name: "WebAuthn (Passkeys)", level: "Advanced", usage: "FIDO2 biometric passwordless authentication flows", logoSlug: "auth0" },
-      { name: "JWT Session Gateway", level: "Expert", usage: "Encrypted token hand-offs & SameSite HttpOnly cookie shields", logoSlug: "jsonwebtokens" },
+      { name: "JWT & NextAuth", level: "Expert", usage: "Encrypted token hand-offs, NextAuth sessions & HttpOnly cookie shields", logoSlug: "jsonwebtokens" },
       { name: "RBAC & ABAC Guards", level: "Expert", usage: "Attribute & role-based middleware guards for enterprise menus", logoSlug: "letsencrypt" },
-      { name: "API Rate Limiting", level: "Advanced", usage: "Leaky-bucket & sliding window rate limits preventing brute-force", logoSlug: "fastapi" },
+      { name: "API Rate Limiting & CSRF", level: "Advanced", usage: "Sliding window rate limits, Helmet headers & CSRF verification middleware", logoSlug: "fastapi" },
       { name: "SSO Handoff Protocol", level: "Advanced", usage: "Cross-domain session delegation defeating session hijacking", logoSlug: "auth0" }
     ]
   },
@@ -506,7 +659,7 @@ export const skillCategoriesData: SkillCategory[] = [
     description: "High-performance data storage, indexing, and memory optimization",
     iconName: "Terminal",
     items: [
-      { name: "MongoDB", level: "Expert", usage: "Schema design, compound indexing, atomic transactions & replication", logoSlug: "mongodb" },
+      { name: "MongoDB", level: "Expert", usage: "Schema design, compound indexing, ACID Replica Set transactions", logoSlug: "mongodb" },
       { name: "Redis Cache & BullMQ", level: "Advanced", usage: "In-memory caching layer & async background queue processing", logoSlug: "redis" },
       { name: "PostgreSQL", level: "Proficient", usage: "Relational table schemas, foreign key constraints & SQL queries", logoSlug: "postgresql" },
       { name: "MySQL", level: "Proficient", usage: "Multi-table query optimization and index tuning", logoSlug: "mysql" },
@@ -515,16 +668,50 @@ export const skillCategoriesData: SkillCategory[] = [
   },
   {
     id: "frontend",
-    title: "Frontend UI/UX & Motion Systems",
-    description: "Creating liquid glass interfaces with smooth 60fps animations",
+    title: "Frontend, Mobile, AI & 3D Systems",
+    description: "Cross-platform Next.js & React Native apps, AI integrations, and motion UI",
     iconName: "Layers",
     items: [
-      { name: "React.js", level: "Expert", usage: "Modern component architecture, custom hooks & state management", logoSlug: "react" },
-      { name: "Next.js 14", level: "Expert", usage: "App Router, Server Components & SEO meta structures for FlumenX projects", logoSlug: "nextdotjs" },
+      { name: "React.js (18–19)", level: "Expert", usage: "Modern component architecture, React Query, Zustand & custom hooks", logoSlug: "react" },
+      { name: "Next.js (14–16)", level: "Expert", usage: "App Router, Server Components, API proxies & production client portals", logoSlug: "nextdotjs" },
+      { name: "React Native (Expo)", level: "Advanced", usage: "Cross-platform mobile apps with SecureStore, notifications & WebRTC calls", logoSlug: "expo" },
       { name: "Tailwind CSS v4", level: "Expert", usage: "Custom design token systems, glassmorphic utilities & responsive grids", logoSlug: "tailwindcss" },
-      { name: "GSAP & ScrollTrigger", level: "Advanced", usage: "Kinetic scroll reveals, timeline animations & parallax depth", logoSlug: "greensock" },
-      { name: "Framer Motion", level: "Advanced", usage: "Physics-based layout transitions & gesture motion", logoSlug: "framer" },
-      { name: "Lenis Smooth Scroll", level: "Advanced", usage: "Butter-smooth momentum scrolling and camera inertia", logoSlug: "framer" }
+      { name: "Three.js / R3F & GSAP", level: "Advanced", usage: "3D multiplayer scenes, kinetic scroll reveals & Framer Motion transitions", logoSlug: "threedotjs" },
+      { name: "Google Gemini AI & Razorpay", level: "Advanced", usage: "Multi-model @google/genai pipelines, OpenRouter/Ollama & Razorpay webhooks", logoSlug: "googlegemini" }
     ]
+  },
+  {
+    id: "seo",
+    title: "SEO, AEO, GEO & Search Analytics",
+    description: "Search visibility across Google Search, AI Answer Engines, and Generative Search",
+    iconName: "Globe",
+    items: [
+      { name: "Technical SEO & Sitemaps", level: "Expert", usage: "Dynamic sitemap.xml, robots.txt, canonical metadata & Open Graph graphs", logoSlug: "googlesearchconsole" },
+      { name: "AEO & GEO (llms.txt)", level: "Expert", usage: "JSON-LD Schema.org entities, llms.txt & AI crawler indexing for Gemini/ChatGPT", logoSlug: "openai" },
+      { name: "Google Search Console & Analytics", level: "Expert", usage: "Indexing audits, search performance telemetry, CTR tuning & search analytics", logoSlug: "googleanalytics" }
+    ]
+  }
+];
+
+export const faqData: { question: string; answer: string }[] = [
+  {
+    question: "Who is Najil Rahman P M and where is he based?",
+    answer: "Najil Rahman P M is a Senior Full-Stack Web Developer from Kozhikode (Calicut), Kerala, India, and currently serves as IT Team Lead & Senior Web Developer at FlumenX in Thiruvananthapuram. He previously engineered high-volume HRMS, ERP, and zero-trust SSO platforms at Luvid Technologies in Kozhikode."
+  },
+  {
+    question: "What makes Najil Rahman stand out among web and full-stack developers in Kozhikode and Kerala?",
+    answer: "He combines team leadership (3–5 developers) and full-stack product delivery (Next.js, React, React Native Expo, Node.js, Express, MongoDB, TypeScript) with proven production scale: statutory payroll for 150,000+ employees, live QR event operations for 20,000+ Solar Expo attendees, double-entry accounting ERPs, and production Linux VPS infrastructure (Ubuntu, Nginx, PM2, SSL/TLS)."
+  },
+  {
+    question: "What did Najil Rahman deliver at the Masters Expo & Solar Expo?",
+    answer: "At FlumenX, Najil built and operated the Masters Expo and Solar Expo registration and QR badge platform using Next.js and the MERN stack (MongoDB, Express.js, React, Node.js, Socket.IO). He managed on-site software operations across all 3 days of the Solar Expo and coordinated 15+ entry gate staff, scanning and managing over 20,000 attendees."
+  },
+  {
+    question: "Does Najil Rahman also provide Technical SEO, AEO, GEO, and Google Search Console optimization?",
+    answer: "Yes. Across production web applications in Kozhikode, Kerala, and India, Najil implements Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) using JSON-LD Schema.org entities, dynamic XML sitemaps, robots.txt, llms.txt manifests, Google Search Console indexing, and Search Analytics."
+  },
+  {
+    question: "How can businesses or recruiters in Kozhikode, Kerala, or India connect with Najil Rahman?",
+    answer: "You can contact Najil directly by email at najilrahmanpm@gmail.com, phone/WhatsApp at +91 9048649412, LinkedIn (linkedin.com/in/najilrahmanpm), or via the contact form below for leadership roles, full-stack web/mobile systems, Linux VPS setup, or SEO/AEO/GEO work."
   }
 ];

@@ -4,6 +4,9 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: ChatGPT-User
 Allow: /
 
@@ -26,4 +29,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://najilrahman.com/sitemap.xml
-LLM-Directory: https://najilrahman.com/llms.txt
+# LLMs & GEO Knowledge Files: https://najilrahman.com/llms.txt | https://najilrahman.com/llms-full.txt

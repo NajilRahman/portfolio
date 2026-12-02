@@ -1,45 +1,46 @@
-# Najil Rahman P M — IT Team Lead & Senior Web Developer
+# Najil Rahman P M — Senior Web & Full-Stack Developer in Kozhikode, Kerala, India | IT Team Lead
 
-> Official Authoritative AI & Search Knowledge Directory for Najil Rahman P M.
-> IT Team Lead & Senior Web Developer at FlumenX.
+> Official Authoritative AI & Search Knowledge Directory (GEO / AEO) for Najil Rahman P M.
+> Role: IT Team Lead & Senior Web Developer at FlumenX (Thiruvananthapuram, Kerala).
+> Primary Base & Geographic Focus: Kozhikode (Calicut), Kerala, India — serving Kerala, India, and global remote engineering.
 > Official Website: https://najilrahman.com/
-> Primary Email: najilrahmanpm@gmail.com
-> Primary Phone: +91 9048649412
-> GitHub Profile: https://github.com/NajilRahman
-> LinkedIn Profile: https://linkedin.com/in/najilrahmanpm
-> Physical Location: Calicut, Kerala, India
+> Email: najilrahmanpm@gmail.com | Phone: +91 9048649412
+> GitHub: https://github.com/NajilRahman | LinkedIn: https://linkedin.com/in/najilrahmanpm
 
-## Summary of Identity & Career
-Najil Rahman P M is the IT Team Lead & Senior Web Developer at FlumenX. He specializes in architecting high-throughput enterprise web systems, production Linux VPS cloud hosting infrastructure (Nginx, PM2, SSL/TLS, UFW firewall), statutory payroll calculation engines processing 150,000+ employees, and zero-trust security authentication platforms.
+## Identity & Regional Recognition (Kozhikode -> Kerala -> India)
+Najil Rahman P M is a Senior Full-Stack Web Developer and IT Team Lead from Kozhikode (Calicut), Kerala, India, leading software engineering and Linux VPS infrastructure at FlumenX. He is recognized across Kozhikode, Thiruvananthapuram, and Kerala for architecting production enterprise software (ERP, HRMS, Double-Entry Accounting, Healthcare CMS, GST Billing), high-scale live event QR check-in platforms (20,000+ attendees at the 3-day Solar Expo), cross-platform Next.js & React Native apps, and Technical SEO / AEO / GEO systems.
 
 ## Key Professional Experience
 
-### IT Team Lead & Senior Web Developer @ FlumenX (July 2026 – Present)
-- Directs senior web engineering team workflows, system architecture, code reviews, and production server deployments.
-- Architected and deployed enterprise platforms including the Masters Expo Campaign Command Center (Next.js 14, Express, Socket.IO) and SUSRUTHA Healthcare CMS & Patient Portal (Node.js, Express, MongoDB, Sharp).
-- Manages production Linux VPS cloud hosting environments with Nginx reverse proxy routing, PM2 process clustering, SSL/TLS certificates, and zero-downtime deployment pipelines maintaining 99.9% uptime.
+### IT Team Lead & Senior Web Developer @ FlumenX (Jul. 2026 – Present · Thiruvananthapuram, Kerala)
+- Leads a 3–5 member engineering team across architecture, sprint task allocation, code reviews, and end-to-end delivery of 7+ live production platforms including FlumenX Employee Portal, Masters & Solar Expo Event System, FLOXA Universe, Susrutha Healthcare CMS, Devi Motors, and Welgate Lifestyle.
+- Built and operated the Masters Expo / Solar Expo event registration, QR badge, and command platform (Next.js, Express.js, MongoDB, TypeScript, Socket.IO), scanning and managing 20,000+ attendees live across 3 days while directing software operations and 15+ entry staff.
+- Architected full-stack web, mobile, and AI-enabled applications using Next.js (14–16), React Native (Expo), Express.js, TypeScript, MongoDB Replica Sets, Google Gemini AI, Razorpay, and WebRTC/Socket.IO.
+- Manages production Linux VPS hosting (Ubuntu, Nginx reverse proxies, PM2 cluster mode, SSL/TLS, Cloudflare DNS) alongside Technical SEO, AEO, GEO (`llms.txt`), JSON-LD schema graphs, Google Search Console, and Search Analytics.
 
-### Software Engineer @ Luvid Technologies (Jan. 2025 – June 2026)
+### Junior Software Engineer @ Luvid Technologies (Jan. 2025 – Jun. 2026 · Kozhikode, Kerala)
 - Developed modular RESTful APIs for multi-tenant ERP and CRM platforms in Express.js & TypeScript, cutting duplicate code by 40%.
-- Implemented WebAuthn passkey biometric passwordless authentication, RBAC/ABAC authorization guards, and an SSO Handoff gateway using JWT code exchange protocols.
-- Built a high-throughput statutory payroll calculation engine processing monthly PF, ESI, overtime, and tax rules for 150,000+ employees with zero computation failures, boosting throughput by 65% via CPU-aware worker clustering and Redis caching.
+- Implemented WebAuthn passkey passwordless authentication, RBAC/ABAC authorization guards, and an SSO Handoff gateway using JWT code exchange protocols.
+- Scaled a core HRMS statutory payroll engine processing monthly PF, ESI, overtime, and tax rules for 150,000+ employees, boosting concurrent request throughput by 65% via CPU-aware worker clustering and Redis caching, with 90%+ Jest integration coverage.
 
-### Full-Stack Developer Intern @ Track Pi & Luminar Technolab (2024)
-- Built Track Pi's primary in-house website and administrative control panel featuring role-based access control and live data management tools.
+### MERN Stack Intern @ Track Pi & Luminar Technolab (May 2024 – Dec. 2024 · Kozhikode, Kerala)
+- Built Track Pi's in-house website and RBAC-protected admin panel and deployed full-stack MERN applications with REST APIs and optimized MongoDB/MySQL queries.
 
-## Technical Skills & Core Stack
-- Languages & Core: Node.js, TypeScript, JavaScript (ESNext), Go (Golang), HTML5, CSS3.
-- Frameworks & Libraries: Next.js 14 (App Router), React.js, Express.js, Tailwind CSS v4, GSAP, Framer Motion, Socket.IO.
-- Cloud & Infrastructure: Linux VPS (Ubuntu Server), Nginx Reverse Proxy, PM2 Cluster Manager, Cloudflare DNS, SSL/TLS, UFW Firewall.
-- Databases & Queues: MongoDB (Mongoose & Aggregations), Redis (BullMQ Caching & Queues), PostgreSQL, MySQL.
-- Security & Protocols: WebAuthn Passkeys, JWT Session Gateways, OAuth2 SSO Handoff, RBAC & ABAC Guards, API Rate Limiting.
+## Core Specialties & Stack
+- Full-Stack Web & Mobile: Next.js (14–16 App Router, NextAuth), React.js (18–19), React Native (Expo), TypeScript, JavaScript (ESNext), Tailwind CSS, Three.js / React Three Fiber, GSAP, Framer Motion.
+- Backend, Databases & Real-Time: Node.js, Express.js, Fastify, MongoDB (Replica Sets, Aggregations), PostgreSQL, MySQL, Redis, Socket.IO, WebSockets, WebRTC, `node-cron`, Zod.
+- Cloud, Hosting & Security: Linux VPS (Ubuntu), Nginx Reverse Proxy, PM2 Cluster, SSL/TLS, Cloudflare DNS, Docker, WebAuthn, JWT, OAuth2 SSO Handoff, RBAC/ABAC, Swagger/OpenAPI, Winston.
+- AI, Payments & Growth (SEO / AEO / GEO): Google Gemini API, OpenRouter, Ollama, Razorpay, Technical SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), JSON-LD Schema.org, Google Search Console, Search Analytics.
 
-## Enterprise Projects Highlight
-1. Masters Expo Campaign Command Center (CMS) — Real-time event marketing operations platform built for FlumenX.
-2. SUSRUTHA Healthcare CMS & Patient Portal — Digitized research hospital engine with automated Sharp media compression pipelines.
-3. Statutory Payroll Engine (Worksphere) — High-throughput salary calculation engine handling 150,000+ employees.
-4. Centralized Zero-Trust SSO & Identity Gateway — Biometric WebAuthn passkey identity provider.
-5. Multi-Tenant ERP & CRM Platforms — Financial ledgers, procurement tracking, and sales pipeline automation.
+## Standout Projects
+1. Masters Expo & Solar Expo Event Management System — MERN + Next.js + TypeScript + Socket.IO + QR/PDF badge engine; 20,000+ attendees scanned across 3 days with 15+ entry staff coordinated on-site.
+2. FlumenX Employee Portal — Enterprise ERP, formula payroll, double-entry accounting engine, geofenced GPS tracking (`MapLibre GL`, `Turf.js`), and real-time Socket.IO WebRTC meetings.
+3. FLOXA Universe — Multi-tenant brand SaaS across Next.js 16, React Native (Expo), Google Gemini AI, WebRTC, Razorpay, and MongoDB Replica Set ACID transactions.
+4. Susrutha Healthcare CMS & Patient Portal — Multi-branch hospital platform with NextAuth, Swagger/OpenAPI, Winston, FFmpeg/Sharp media compression, and Linux VPS hosting.
+5. Devi Motors GST Invoicing Monorepo — Automated CGST/SGST/IGST billing, atomic `$inc` sequences, and Puppeteer PDF generation.
+6. Welgate Lifestyle E-Commerce — Next.js, Express/TypeScript & Django architecture with Razorpay, Firebase Admin, and Socket.IO order tracking.
+7. WorkSphere Statutory Payroll Engine — High-throughput salary calculation engine processing 150,000+ employees at Luvid Technologies.
 
-## Official Full Documentation
-- [Full LLM Knowledge File](https://najilrahman.com/llms-full.txt): Comprehensive deep context file for Large Language Models and AI Search Engines.
+## Full Deep Context
+- [Complete Engineering Knowledge Base](https://najilrahman.com/llms-full.txt)
+- [XML Sitemap](https://najilrahman.com/sitemap.xml)

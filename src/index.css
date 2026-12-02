@@ -2,88 +2,73 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Syne", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  
-  --color-dark-bg: #0B0B0C;
-  --color-dark-surface: #121214;
-  --color-dark-card: #161619;
-  --color-dark-border: #222227;
-  --color-accent: #7C5CFF;
-  --color-accent-hover: #9275FF;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #E4E4E7;
-  --color-text-muted: #A1A1AA;
+
+  --color-canvas-light: #D7D7D7;
+  --color-canvas-soft: #E5E5E5;
+  --color-canvas-dark: #000000;
+  --color-canvas-charcoal: #1D1D1D;
+  --color-ink-dark: #111111;
+  --color-ink-muted: #6B6B6B;
+  --color-ink-light: #FFFFFF;
 }
 
-/* Base Styles - High Contrast Obsidian & Crystal White */
 html {
   scroll-behavior: smooth;
-  background-color: #0B0B0C;
-  color: #FFFFFF;
+  background-color: #D7D7D7;
+  color: #111111;
   font-family: var(--font-sans);
 }
 
 body {
-  background-color: #0B0B0C;
-  color: #FFFFFF;
+  background-color: #D7D7D7;
+  color: #111111;
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
+/* Crisp Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0C;
+  background: #D7D7D7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #222227;
-  border-radius: 9999px;
+  background: #1D1D1D;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7C5CFF;
+  background: #000000;
 }
 
-/* Tactile Soft Noise Overlay */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 99;
+/* Signature Diagonal Split Clip for Hero Right Black Half */
+@media (min-width: 1024px) {
+  .hero-diagonal-black {
+    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
 }
 
-/* Soft Ambient Purple Glow Background */
-.bg-purple-ambient {
-  background: radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.12) 0%, rgba(11, 11, 12, 0) 70%);
+/* Boxed Architectural Section Title (Signature Theme Element) */
+.section-boxed-title {
+  display: inline-block;
+  border: 4px solid #000000;
+  padding: 0.75rem 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #000000;
 }
 
-/* Handcrafted Obsidian Card */
-.editorial-card {
-  background-color: #121214;
-  border: 1px solid #222227;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-card:hover {
-  border-color: rgba(124, 92, 255, 0.5);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px -5px rgba(124, 92, 255, 0.15);
-}
-
-/* Magnetic Button Glow */
-.btn-purple-glow {
-  box-shadow: 0 0 25px -5px rgba(124, 92, 255, 0.4);
-}
-
-.btn-purple-glow:hover {
-  box-shadow: 0 0 35px 0px rgba(124, 92, 255, 0.6);
+.section-boxed-title-dark {
+  display: inline-block;
+  border: 4px solid #FFFFFF;
+  padding: 0.75rem 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
 
 /* Accessibility: Reduced Motion Support */
@@ -95,40 +80,3 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
-
-/* Fast Moving Branding Marquee Keyframes */
-@keyframes marquee-fast {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-fast-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee-fast {
-  display: flex;
-  width: max-content;
-  animation: marquee-fast 18s linear infinite;
-}
-
-.animate-marquee-fast-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-fast-reverse 18s linear infinite;
-}
-
-.animate-marquee-fast:hover,
-.animate-marquee-fast-reverse:hover {
-  animation-play-state: paused;
-}
-

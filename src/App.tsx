@@ -1,17 +1,14 @@
 import { useState, useEffect } from 'react';
-import { EditorialCanvas } from './components/canvas/EditorialCanvas';
 import { SmoothScroll } from './components/motion/SmoothScroll';
 import { HeaderNav } from './components/layout/HeaderNav';
 import { MobileBottomBar } from './components/layout/MobileBottomBar';
 import { ScrollProgress } from './components/ui/ScrollProgress';
-import { SpotlightCursor } from './components/ui/SpotlightCursor';
-import SplashCursor from './components/ui/SplashCursor';
-import { SplashScreen } from './components/ui/SplashScreen';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
+import { SkillsSection } from './components/sections/SkillsSection';
 import { ProjectsShowcaseSection } from './components/sections/ProjectsShowcaseSection';
 import { ExperienceTimelineSection } from './components/sections/ExperienceTimelineSection';
-import { SkillsSection } from './components/sections/SkillsSection';
+import { FaqSection } from './components/sections/FaqSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { Footer } from './components/layout/Footer';
 
@@ -19,7 +16,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const sections = ['hero', 'about', 'projects', 'experience', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'faq', 'contact'];
     const activeObservers: IntersectionObserver[] = [];
 
     sections.forEach((secId) => {
@@ -32,7 +29,7 @@ function App() {
             }
           },
           {
-            rootMargin: '-30% 0px -40% 0px',
+            rootMargin: '-28% 0px -45% 0px',
             threshold: 0,
           }
         );
@@ -55,55 +52,22 @@ function App() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#0B0B0C] text-[#F4F4F6] font-sans select-none overflow-x-hidden pb-20 md:pb-0">
-        
-        {/* Luxury Intro Splash Preloader */}
-        <SplashScreen />
-
-        {/* React Bits Fluid WebGL Splash Cursor */}
-        <SplashCursor
-          SIM_RESOLUTION={128}
-          DYE_RESOLUTION={1440}
-          DENSITY_DISSIPATION={3.5}
-          VELOCITY_DISSIPATION={2}
-          PRESSURE={0.1}
-          PRESSURE_ITERATIONS={20}
-          CURL={3}
-          SPLAT_RADIUS={0.2}
-          SPLAT_FORCE={6000}
-          SHADING={true}
-          COLOR="#7C5CFF"
-          RAINBOW_MODE={true}
-        />
-
-        {/* Custom Precision Magnetic Crosshair Cursor */}
-        <SpotlightCursor />
-
-        {/* Top Reading Progress Bar */}
+      <div className="relative min-h-screen bg-[#D7D7D7] text-[#111111] font-sans overflow-x-hidden pb-16 md:pb-0">
         <ScrollProgress />
-
-        {/* 3D Ambient Backdrop Canvas */}
-        <EditorialCanvas />
-
-        {/* Editorial Sticky Header Navigation */}
         <HeaderNav activeSection={activeSection} onNavigate={handleNavigate} />
-
-        {/* Mobile App Dock Navigation Bar */}
         <MobileBottomBar activeSection={activeSection} onNavigate={handleNavigate} />
 
-        {/* Page Main Content Container */}
-        <main className="relative z-10">
+        <main>
           <HeroSection onNavigate={handleNavigate} />
           <AboutSection />
+          <SkillsSection />
           <ProjectsShowcaseSection />
           <ExperienceTimelineSection />
-          <SkillsSection />
+          <FaqSection />
           <ContactSection />
         </main>
 
-        {/* Footer */}
         <Footer />
-
       </div>
     </SmoothScroll>
   );

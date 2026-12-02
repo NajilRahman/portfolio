@@ -1,203 +1,195 @@
 import React, { useState } from 'react';
 import { profileData } from '../../data/portfolioData';
-import { MagneticButton } from '../ui/MagneticButton';
-import { IconMail, IconPhone, IconMapPin, IconGithub, IconLinkedin, IconArrowUpRight } from '../ui/MinimalIcons';
-import contactHeadshot from '../../assets/contact-headshot.jpg';
+import { IconGithub, IconLinkedin, IconMail, IconMapPin, IconPhone } from '../ui/MinimalIcons';
+import { SectionOrnament } from '../ui/ArchitecturalDivider';
 
 export const ContactSection: React.FC = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.email || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus('submitting');
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\n\nMessage:\n${formData.message}`
+    );
+
     setTimeout(() => {
       setStatus('submitted');
-      setFormData({ name: '', email: '', message: '' });
-    }, 1000);
+      window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    }, 350);
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-36 border-t border-[#222227] relative z-10 bg-purple-ambient">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
-        
-        {/* Editorial Contact Header */}
-        <div className="max-w-4xl mb-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div>
-            <div className="text-xs font-mono tracking-widest uppercase text-[#7C5CFF] mb-4 font-bold">
-              05 &bull; Initiate Collaboration
-            </div>
-            <h2 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight leading-[1.08] mb-6">
-              Let&apos;s build something <span className="text-[#7C5CFF]">extraordinary</span> together.
-            </h2>
-            <p className="text-base sm:text-lg text-[#E4E4E7] font-normal leading-relaxed">
-              Open for high-impact Software Engineering roles, senior web development positions, enterprise full-stack platforms, or cloud infrastructure consulting.
-            </p>
-          </div>
+    <section id="contact" className="py-20 sm:py-28 bg-[#D7D7D7] text-[#111111] border-t border-[#000000]/15">
+      <div className="max-w-[1000px] mx-auto px-6 sm:px-10">
+        {/* Boxed CONTACT Title matching Reference */}
+        <div className="text-center mb-14">
+          <h2 className="section-boxed-title text-xl sm:text-2xl">CONTACT</h2>
+          <SectionOrnament variant="dark" />
+          <p className="text-xs sm:text-sm text-[#333333] max-w-xl mx-auto leading-relaxed mt-5">
+            Available for senior full-stack engineering roles, IT team leadership, custom enterprise
+            web/mobile platforms, Linux VPS infrastructure, and Technical SEO/AEO/GEO consulting
+            across Kozhikode, Kerala, and India.
+          </p>
+        </div>
 
-          {/* Friendly Contact Headshot Badge */}
-          <div className="shrink-0 w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[#7C5CFF] overflow-hidden p-1 bg-[#121214] shadow-2xl shadow-[#7C5CFF]/20">
-            <img
-              src={contactHeadshot}
-              alt={profileData.name}
-              className="w-full h-full object-cover rounded-full filter brightness-[1.04]"
+        {/* Classic Signature Left+Bottom Bordered Form */}
+        <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-6 mb-16">
+          <div>
+            <input
+              id="name"
+              type="text"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              placeholder="ENTER YOUR NAME*"
+              aria-label="Your Name"
+              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#000000] text-sm font-display font-semibold text-[#000000] placeholder-[#555555] focus:outline-none focus:bg-white/40 transition-colors"
+              required
             />
           </div>
-        </div>
 
-        {/* Form and Contact Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Minimal Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 space-y-6 p-8 sm:p-10 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm"
-          >
-            <div>
-              <label htmlFor="name" className="block text-xs font-mono uppercase text-white font-bold mb-2">
-                Your Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. Alexander Wright"
-                className="w-full px-5 py-4 rounded-xl bg-[#161619] border border-[#222227] text-white placeholder-[#71717A] text-sm focus:outline-none focus:border-[#7C5CFF] transition-colors"
-                required
-              />
-            </div>
-
-            <div>
-              <label htmlFor="email" className="block text-xs font-mono uppercase text-white font-bold mb-2">
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="e.g. alexander@company.com"
-                className="w-full px-5 py-4 rounded-xl bg-[#161619] border border-[#222227] text-white placeholder-[#71717A] text-sm focus:outline-none focus:border-[#7C5CFF] transition-colors"
-                required
-              />
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-xs font-mono uppercase text-white font-bold mb-2">
-                Project Details or Inquiry
-              </label>
-              <textarea
-                id="message"
-                rows={5}
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Tell me about your project, platform engineering needs, or open role..."
-                className="w-full px-5 py-4 rounded-xl bg-[#161619] border border-[#222227] text-white placeholder-[#71717A] text-sm focus:outline-none focus:border-[#7C5CFF] transition-colors resize-none"
-                required
-              />
-            </div>
-
-            <div className="pt-2 flex items-center justify-between">
-              {status === 'submitted' ? (
-                <div className="text-sm font-mono text-[#7C5CFF] font-bold">
-                  ✓ Message transmitted successfully. I will get back to you shortly!
-                </div>
-              ) : (
-                <MagneticButton
-                  className="bg-[#7C5CFF] hover:bg-[#9275FF] text-white font-semibold shadow-lg shadow-[#7C5CFF]/20"
-                >
-                  {status === 'submitting' ? 'Transmitting...' : 'Send Message'}
-                  <IconArrowUpRight className="ml-2" size={18} />
-                </MagneticButton>
-              )}
-            </div>
-          </form>
-
-          {/* Direct Communication Channels */}
-          <div className="lg:col-span-5 space-y-8">
-            
-            <div className="p-8 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm space-y-6">
-              <h3 className="font-display font-bold text-xl text-white mb-4">
-                Direct Channels
-              </h3>
-
-              <a
-                href={`mailto:${profileData.email}`}
-                className="flex items-center gap-4 text-sm text-white hover:text-[#7C5CFF] transition-colors group p-3 rounded-xl hover:bg-[#161619]"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#161619] border border-[#222227] flex items-center justify-center text-[#7C5CFF] group-hover:border-[#7C5CFF]">
-                  <IconMail size={18} />
-                </div>
-                <div>
-                  <div className="text-xs font-mono text-[#E4E4E7]">Email Address</div>
-                  <div className="font-bold text-white">{profileData.email}</div>
-                </div>
-              </a>
-
-              <a
-                href={`tel:${profileData.phone}`}
-                className="flex items-center gap-4 text-sm text-white hover:text-[#7C5CFF] transition-colors group p-3 rounded-xl hover:bg-[#161619]"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#161619] border border-[#222227] flex items-center justify-center text-[#7C5CFF] group-hover:border-[#7C5CFF]">
-                  <IconPhone size={18} />
-                </div>
-                <div>
-                  <div className="text-xs font-mono text-[#E4E4E7]">Phone / WhatsApp</div>
-                  <div className="font-bold text-white">{profileData.phone}</div>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 text-sm text-white p-3">
-                <div className="w-10 h-10 rounded-full bg-[#161619] border border-[#222227] flex items-center justify-center text-[#7C5CFF]">
-                  <IconMapPin size={18} />
-                </div>
-                <div>
-                  <div className="text-xs font-mono text-[#E4E4E7]">Location</div>
-                  <div className="font-bold text-white">{profileData.location}</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="p-8 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm">
-              <h3 className="font-display font-bold text-lg text-white mb-4">
-                Profiles & Repositories
-              </h3>
-
-              <div className="flex items-center gap-4">
-                <a
-                  href={profileData.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#161619] border border-[#222227] hover:border-[#7C5CFF] text-xs font-mono text-white font-bold flex items-center justify-between transition-colors"
-                >
-                  <span className="flex items-center gap-2">
-                    <IconGithub size={16} /> GitHub
-                  </span>
-                  <IconArrowUpRight size={14} />
-                </a>
-
-                <a
-                  href={profileData.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#161619] border border-[#222227] hover:border-[#7C5CFF] text-xs font-mono text-white font-bold flex items-center justify-between transition-colors"
-                >
-                  <span className="flex items-center gap-2">
-                    <IconLinkedin size={16} /> LinkedIn
-                  </span>
-                  <IconArrowUpRight size={14} />
-                </a>
-              </div>
-            </div>
-
+          <div>
+            <input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              placeholder="ENTER YOUR EMAIL*"
+              aria-label="Your Email"
+              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#000000] text-sm font-display font-semibold text-[#000000] placeholder-[#555555] focus:outline-none focus:bg-white/40 transition-colors"
+              required
+            />
           </div>
 
+          <div>
+            <input
+              id="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              placeholder="PHONE NUMBER"
+              aria-label="Phone Number"
+              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#000000] text-sm font-display font-semibold text-[#000000] placeholder-[#555555] focus:outline-none focus:bg-white/40 transition-colors"
+            />
+          </div>
+
+          <div>
+            <textarea
+              id="message"
+              rows={4}
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              placeholder="YOUR MESSAGE*"
+              aria-label="Your Message"
+              className="w-full px-4 py-3 bg-transparent border-l-4 border-b-4 border-[#000000] text-sm font-display font-semibold text-[#000000] placeholder-[#555555] focus:outline-none focus:bg-white/40 transition-colors resize-none"
+              required
+            />
+          </div>
+
+          <div className="pt-4 text-center">
+            {status === 'submitted' ? (
+              <div className="inline-block px-6 py-3 bg-[#000000] text-white font-mono text-xs font-bold uppercase tracking-wider">
+                Mail draft opened — thank you for reaching out!
+              </div>
+            ) : (
+              <button
+                type="submit"
+                className="px-10 py-3 border-x-4 border-[#000000] font-display font-bold text-xs tracking-[0.25em] uppercase text-[#000000] hover:bg-[#000000] hover:text-white transition-colors cursor-pointer"
+              >
+                {status === 'submitting' ? 'OPENING...' : 'SUBMIT'}
+              </button>
+            )}
+          </div>
+        </form>
+
+        {/* Direct Contact Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10 border-t-2 border-[#000000]/15 text-xs">
+          <a
+            href={`mailto:${profileData.email}`}
+            className="p-4 bg-[#E5E5E5] border border-[#000000]/25 hover:border-[#000000] flex items-center gap-3 transition-colors"
+          >
+            <IconMail size={18} className="text-[#000000] shrink-0" />
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] uppercase text-[#555555]">Email</div>
+              <div className="font-bold text-[#000000] truncate">{profileData.email}</div>
+            </div>
+          </a>
+
+          <a
+            href={`tel:${profileData.phone}`}
+            className="p-4 bg-[#E5E5E5] border border-[#000000]/25 hover:border-[#000000] flex items-center gap-3 transition-colors"
+          >
+            <IconPhone size={18} className="text-[#000000] shrink-0" />
+            <div>
+              <div className="font-mono text-[10px] uppercase text-[#555555]">Phone / WhatsApp</div>
+              <div className="font-bold text-[#000000]">{profileData.phone}</div>
+            </div>
+          </a>
+
+          <div className="p-4 bg-[#E5E5E5] border border-[#000000]/25 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <IconMapPin size={18} className="text-[#000000] shrink-0" />
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] uppercase text-[#555555]">Location</div>
+                <div className="font-bold text-[#000000] truncate">Kozhikode &amp; TVM, Kerala</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="p-1.5 bg-[#000000] text-white hover:bg-[#333333]"
+              >
+                <IconGithub size={14} />
+              </a>
+              <a
+                href={profileData.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="p-1.5 bg-[#000000] text-white hover:bg-[#333333]"
+              >
+                <IconLinkedin size={14} />
+              </a>
+            </div>
+          </div>
         </div>
 
+        {/* Portfolio CV Download Bar */}
+        <div className="mt-6 p-5 bg-[#000000] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B5B5B5]">
+              Updated Dec. 2026 &bull; FlumenX &amp; Luvid Technologies
+            </div>
+            <div className="font-display font-bold text-sm sm:text-base text-white">
+              Engineering Resume (PDF)
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/NAJIL_RAHMAN_PM_2Page.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 border border-white/40 text-xs font-display font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#000000] transition-colors"
+            >
+              Preview CV
+            </a>
+            <a
+              href="/NAJIL_RAHMAN_PM_2Page.pdf"
+              download="Najil_Rahman_PM_CV.pdf"
+              className="px-4 py-2 bg-white text-[#000000] text-xs font-display font-bold uppercase tracking-wider hover:bg-[#D7D7D7] transition-colors"
+            >
+              Download CV
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

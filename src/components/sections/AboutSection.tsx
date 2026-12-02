@@ -1,166 +1,128 @@
 import React from 'react';
 import { profileData } from '../../data/portfolioData';
-import { TextScrubReveal } from '../motion/TextScrubReveal';
-import { IconGlobe, IconMapPin, IconMail } from '../ui/MinimalIcons';
-import aboutDeskPhoto from '../../assets/about-desk.jpg';
+import { SectionOrnament } from '../ui/ArchitecturalDivider';
+
+const pillars = [
+  {
+    title: 'FULL-STACK & MOBILE',
+    description:
+      'Architecting production web and cross-platform apps with Next.js (14–16), React 19, React Native (Expo), Node.js, Express, MongoDB, Fastify, and TypeScript.',
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+        <line x1="14" y1="4" x2="10" y2="20" />
+      </svg>
+    ),
+  },
+  {
+    title: 'SYSTEMS, VPS & SECURITY',
+    description:
+      'Building double-entry accounting ERPs, 150K+ employee payroll pipelines, WebAuthn/SSO gateways, MongoDB Replica Sets, and Ubuntu Linux VPS hosting (Nginx, PM2, SSL/TLS).',
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="2" y="3" width="20" height="7" rx="1" />
+        <rect x="2" y="14" width="20" height="7" rx="1" />
+        <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+        <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+      </svg>
+    ),
+  },
+  {
+    title: 'SEO, AEO, GEO & EVENT OPS',
+    description:
+      'Driving Kozhikode & Kerala search visibility via Technical SEO, AEO, GEO (llms.txt, JSON-LD, Search Console) and commanding 20K+ attendee live QR expo operations.',
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    ),
+  },
+];
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-24 sm:py-32 border-t border-[#222227] relative z-10">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <div className="text-xs font-mono tracking-widest uppercase text-[#7C5CFF] mb-3 font-bold">
-              01 &bull; Engineering Philosophy & Architecture
-            </div>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
-              High-Throughput Engineering & Enterprise Security
-            </h2>
-          </div>
-          <div className="text-sm font-mono text-[#E4E4E7] flex items-center gap-2">
-            <IconMapPin size={16} className="text-[#7C5CFF]" />
-            {profileData.location}
-          </div>
+    <section id="about" className="py-20 sm:py-28 bg-[#D7D7D7] text-[#111111]">
+      <div className="max-w-[1140px] mx-auto px-6 sm:px-10">
+        {/* Signature Boxed Centered Title */}
+        <div className="text-center mb-12">
+          <h2 className="section-boxed-title text-xl sm:text-2xl">ABOUT ME</h2>
+          <SectionOrnament variant="dark" />
+          <p className="text-sm sm:text-base text-[#333333] max-w-3xl mx-auto leading-relaxed mt-6">
+            {profileData.bio[0]}
+          </p>
         </div>
 
-        {/* Story Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Main Narrative Column with Text Scrub Reveal */}
-          <div className="lg:col-span-7 space-y-8 text-base sm:text-xl text-[#E4E4E7] font-normal leading-relaxed">
-            
-            <TextScrubReveal
-              text={profileData.bio[0]}
-              className="text-lg sm:text-2xl text-white font-semibold leading-relaxed"
-            />
-
-            <TextScrubReveal
-              text={profileData.bio[1]}
-              className="text-base sm:text-lg text-[#E4E4E7] leading-relaxed"
-            />
-
-            <TextScrubReveal
-              text={profileData.bio[2]}
-              className="text-base sm:text-lg text-[#E4E4E7] leading-relaxed"
-            />
-
-            {/* Core Directives List */}
-            <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-mono">
-              <div className="p-5 rounded-2xl bg-[#121214] border border-[#222227]">
-                <div className="text-[#7C5CFF] font-bold mb-1.5">01. Cloud VPS Hosting</div>
-                <div className="text-[#E4E4E7] text-xs leading-normal">
-                  Linux VPS server management, Nginx reverse proxies, PM2 clustering & automated SSL certificates.
-                </div>
+        {/* High-Contrast Architectural Stats Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          {profileData.metrics.map((metric, idx) => (
+            <div
+              key={idx}
+              className="p-5 sm:p-6 bg-[#E5E5E5] border-2 border-[#000000] transition-transform hover:-translate-y-1"
+            >
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#000000] mb-1">
+                {metric.value}
               </div>
-
-              <div className="p-5 rounded-2xl bg-[#121214] border border-[#222227]">
-                <div className="text-[#7C5CFF] font-bold mb-1.5">02. Statutory Engines</div>
-                <div className="text-[#E4E4E7] text-xs leading-normal">
-                  High-throughput salary calculation pipelines processing compliant payroll for 150,000+ active employees.
-                </div>
+              <div className="font-display font-bold text-xs uppercase tracking-wider text-[#000000] mb-1">
+                {metric.label}
               </div>
-
-              <div className="p-5 rounded-2xl bg-[#121214] border border-[#222227]">
-                <div className="text-[#7C5CFF] font-bold mb-1.5">03. Zero-Trust Auth</div>
-                <div className="text-[#E4E4E7] text-xs leading-normal">
-                  WebAuthn passkey identity providers, encrypted HTTP-only JWT exchange & RBAC guards.
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-[#121214] border border-[#222227]">
-                <div className="text-[#7C5CFF] font-bold mb-1.5">04. Real-time Systems</div>
-                <div className="text-[#E4E4E7] text-xs leading-normal">
-                  Socket.IO WebSocket engines providing sub-100ms multi-client state syncing for live event platforms.
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Sidebar Column: Desk Portrait & Position Cards */}
-          <div className="lg:col-span-5 space-y-8">
-            
-            {/* Story Desk Portrait Card */}
-            <div className="p-3.5 rounded-3xl bg-[#121214] border border-[#222227] shadow-xl overflow-hidden group">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-[#161619]">
-                <img
-                  src={aboutDeskPhoto}
-                  alt={profileData.name}
-                  className="w-full h-full object-cover object-center filter brightness-[1.03] transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="px-2 pb-2">
-                <div className="font-display font-bold text-lg text-white">
-                  {profileData.name}
-                </div>
-                <div className="text-xs font-mono text-[#7C5CFF] font-bold">
-                  Senior Web Developer &bull; FlumenX
-                </div>
-              </div>
-            </div>
-
-            {/* Current Position Card */}
-            <div className="p-8 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm">
-              <div className="text-xs font-mono text-[#7C5CFF] uppercase tracking-wider mb-2 font-bold">
-                Current Position
-              </div>
-              <h3 className="font-display font-bold text-xl text-white mb-1">
-                Senior Web Developer
-              </h3>
-              <div className="text-sm font-semibold text-white mb-4">
-                FlumenX
-              </div>
-              <p className="text-xs text-[#E4E4E7] leading-relaxed mb-6">
-                Leading senior web engineering, full-stack application development, and production Linux VPS cloud hosting infrastructure.
+              <p className="text-[11px] sm:text-xs text-[#444444] leading-snug">
+                {metric.detail}
               </p>
-              <div className="pt-4 border-t border-[#222227] flex items-center justify-between text-xs font-mono text-[#E4E4E7]">
-                <span>July 2026 &ndash; Present</span>
-                <span className="text-[#7C5CFF] font-bold">Active</span>
-              </div>
             </div>
-
-            {/* Education Card */}
-            <div className="p-8 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm">
-              <div className="text-xs font-mono text-[#7C5CFF] uppercase tracking-wider mb-2 font-bold">
-                Academic Background
-              </div>
-              <h3 className="font-display font-bold text-xl text-white mb-1">
-                {profileData.education.degree}
-              </h3>
-              <div className="text-sm text-white mb-2 font-medium">
-                {profileData.education.field}
-              </div>
-              <div className="text-xs text-[#E4E4E7]">
-                {profileData.education.institution} &bull; {profileData.education.period}
-              </div>
-            </div>
-
-            {/* Direct Contact Card */}
-            <div className="p-6 rounded-3xl bg-[#121214] border border-[#222227] shadow-sm flex flex-col gap-3">
-              <a
-                href={`mailto:${profileData.email}`}
-                className="flex items-center gap-3 text-sm text-[#E4E4E7] hover:text-[#7C5CFF] transition-colors"
-              >
-                <IconMail size={18} className="text-[#7C5CFF]" />
-                {profileData.email}
-              </a>
-              <a
-                href={profileData.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 text-sm text-[#E4E4E7] hover:text-[#7C5CFF] transition-colors"
-              >
-                <IconGlobe size={18} className="text-[#7C5CFF]" />
-                github.com/NajilRahman
-              </a>
-            </div>
-
-          </div>
-
+          ))}
         </div>
 
+        {/* 3 Engineering Pillars (Classic Reference Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
+          {pillars.map((pillar) => (
+            <div key={pillar.title} className="relative pt-2">
+              <div className="text-[#000000]/25 mb-3">{pillar.icon}</div>
+              <h3 className="font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase text-[#000000] mb-3">
+                {pillar.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#333333] leading-relaxed">
+                {pillar.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Narrative + Current Leadership & Education Strip */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t-2 border-[#000000]/15 items-start">
+          <div className="lg:col-span-7 space-y-4 text-sm text-[#2A2A2A] leading-relaxed">
+            <p>{profileData.bio[1]}</p>
+            <p>{profileData.bio[2]}</p>
+          </div>
+
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div className="p-5 bg-[#000000] text-white">
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A3A3A3] mb-1">
+                Current Role &bull; Jul. 2026 – Present
+              </div>
+              <div className="font-display font-bold text-base text-white">
+                {profileData.title} @ {profileData.company}
+              </div>
+              <div className="text-xs text-[#CCCCCC] mt-1">
+                Leading 3–5 devs &bull; 7+ live platforms &bull; Thiruvananthapuram / Kozhikode
+              </div>
+            </div>
+
+            <div className="p-5 bg-[#E5E5E5] border border-[#000000]/30">
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#555555] mb-1">
+                Education &bull; {profileData.education.period}
+              </div>
+              <div className="font-display font-bold text-base text-[#000000]">
+                {profileData.education.degree} in {profileData.education.field}
+              </div>
+              <div className="text-xs text-[#444444] mt-1">
+                {profileData.education.institution} &bull; {profileData.education.location}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

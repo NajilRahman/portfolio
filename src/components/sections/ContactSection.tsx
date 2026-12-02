@@ -6,22 +6,42 @@ import { SectionOrnament } from '../ui/ArchitecturalDivider';
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
+  const [submitNote, setSubmitNote] = useState<string>(
+    'Message received — thank you for reaching out!'
+  );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus('submitting');
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\n\nMessage:\n${formData.message}`
-    );
+    const payload = { ...formData };
 
-    setTimeout(() => {
-      setStatus('submitted');
-      window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    }, 350);
+    try {
+      const response = await fetch('/.netlify/functions/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        setSubmitNote('Message sent directly to inbox — thank you for reaching out!');
+        setStatus('submitted');
+        setFormData({ name: '', email: '', phone: '', message: '' });
+        return;
+      }
+    } catch {
+      // Fallback to mailto draft when running locally without Netlify Functions
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${payload.name}`);
+    const body = encodeURIComponent(
+      `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\n\nMessage:\n${payload.message}`
+    );
+    setSubmitNote('Mail draft opened — thank you for reaching out!');
+    setStatus('submitted');
+    window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
@@ -96,7 +116,7 @@ export const ContactSection: React.FC = () => {
           <div className="pt-4 text-center">
             {status === 'submitted' ? (
               <div className="inline-block px-6 py-3 bg-[#16A34A] text-white font-mono text-xs font-bold uppercase tracking-wider">
-                Mail draft opened — thank you for reaching out!
+                {submitNote}
               </div>
             ) : (
               <button

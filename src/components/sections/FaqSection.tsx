@@ -25,8 +25,10 @@ export const FaqSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className={`border transition-colors ${
-                  isOpen ? 'bg-white border-[#111111]' : 'bg-[#F8F8F8] border-black/15 hover:border-black/40'
+                className={`rounded-2xl border transition-all duration-200 ${
+                  isOpen
+                    ? 'bg-white border-black/25 shadow-sm'
+                    : 'bg-white/75 border-black/10 hover:border-black/25'
                 }`}
               >
                 <button
@@ -39,8 +41,8 @@ export const FaqSection: React.FC = () => {
                     {item.question}
                   </span>
                   <span
-                    className={`w-7 h-7 flex items-center justify-center font-mono font-bold text-sm shrink-0 transition-colors ${
-                      isOpen ? 'bg-[#D94E28] text-white' : 'bg-[#E5E5E5] text-[#111111]'
+                    className={`w-7 h-7 rounded-full flex items-center justify-center font-mono font-bold text-sm shrink-0 transition-colors ${
+                      isOpen ? 'bg-[#D94E28] text-white' : 'bg-[#E5E5E7] text-[#111111]'
                     }`}
                   >
                     {isOpen ? '−' : '+'}
@@ -48,7 +50,7 @@ export const FaqSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-2 sm:px-6 sm:pb-5 text-xs sm:text-sm text-[#3F3F46] leading-relaxed border-t border-black/10">
+                  <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-5 text-xs sm:text-sm text-[#3F3F46] leading-relaxed border-t border-black/8">
                     {item.answer}
                   </div>
                 )}

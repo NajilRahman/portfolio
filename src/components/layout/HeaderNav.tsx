@@ -35,11 +35,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#111111]/95 backdrop-blur-md border-b border-white/10 py-3 lg:py-3.5 shadow-lg'
-          : 'bg-transparent py-4 sm:py-5 lg:py-7'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
+        ? 'bg-[#111111]/95 backdrop-blur-md border-b border-white/10 py-3 lg:py-3.5 shadow-lg'
+        : 'bg-transparent py-4 sm:py-5 lg:py-7'
+        }`}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
         {/* Top-Left Monogram Mark */}
@@ -51,11 +50,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
         >
           <MonogramLogo
             size={38}
-            className={`transition-colors ${
-              isScrolled
-                ? 'text-white group-hover:text-[#D94E28]'
-                : 'text-white lg:text-[#111111] group-hover:text-[#D94E28]'
-            }`}
+            className={`transition-colors ${isScrolled
+              ? 'text-white group-hover:text-[#D94E28]'
+              : 'text-white lg:text-[#111111] group-hover:text-[#D94E28]'
+              }`}
           />
           {isScrolled && (
             <div className="hidden sm:block">
@@ -78,9 +76,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
                 onMouseEnter={() => soundFx.playHover()}
-                className={`text-sm font-semibold tracking-wide transition-all relative cursor-pointer ${
-                  isActive ? 'text-white' : 'text-white/75 hover:text-white'
-                }`}
+                className={`text-sm font-semibold tracking-wide transition-all relative cursor-pointer ${isActive ? 'text-white' : 'text-white/75 hover:text-white'
+                  }`}
               >
                 {item.label}
                 {isActive && (
@@ -93,7 +90,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
           <button
             onClick={() => handleNavClick('contact')}
             onMouseEnter={() => soundFx.playHover()}
-            className="px-5 py-2.5 bg-white text-[#111111] font-display font-bold text-xs tracking-wider uppercase hover:bg-[#D94E28] hover:text-white transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-white text-[#111111] font-display font-bold text-xs tracking-wider uppercase hover:bg-[#D94E28] hover:text-white transition-all duration-300 shadow-sm cursor-pointer"
           >
             CONTACT ME
           </button>
@@ -102,7 +99,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeSection, onNavigate 
         {/* Mobile Quick Contact CTA */}
         <button
           onClick={() => handleNavClick('contact')}
-          className="md:hidden px-4 py-2 bg-white text-[#111111] font-display font-bold text-[11px] tracking-wider uppercase cursor-pointer"
+          className="md:hidden px-4 py-2 rounded-xl bg-white text-[#111111] font-display font-bold text-[11px] tracking-wider uppercase shadow-sm cursor-pointer"
         >
           Contact
         </button>

@@ -99,7 +99,7 @@ export const AboutSection: React.FC = () => {
           {profileData.metrics.map((metric, idx) => (
             <div
               key={idx}
-              className="about-editorial-item p-3.5 sm:p-6 bg-[#EFEFEF] border border-black/15 hover:border-black transition-all"
+              className="about-editorial-item p-3.5 sm:p-6 rounded-2xl overflow-hidden bg-white/85 border border-black/10 hover:border-black/30 shadow-xs hover:shadow-md transition-all duration-300"
               style={{ borderTopWidth: '3px', borderTopColor: metricColors[idx % metricColors.length] }}
             >
               <div className="font-display font-extrabold text-2xl sm:text-4xl text-[#111111] mb-1">
@@ -108,7 +108,7 @@ export const AboutSection: React.FC = () => {
               <div className="font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider text-[#111111] mb-1">
                 {metric.label}
               </div>
-              <p className="text-[11px] sm:text-xs text-[#52525B] leading-snug">
+              <p className="text-[11px] sm:text-xs text-[#52525B] leading-snug line-clamp-2 sm:line-clamp-none">
                 {metric.detail}
               </p>
             </div>
@@ -116,9 +116,9 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Single Purposeful Editorial Portrait + Narrative */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-10 sm:mb-14 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 mb-10 sm:mb-14 items-stretch">
           <div className="about-editorial-item lg:col-span-4">
-            <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px] overflow-hidden border-2 border-[#111111] bg-[#141414]">
+            <div className="relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px] rounded-2xl overflow-hidden border border-black/15 shadow-lg bg-[#141414]">
               <img
                 src={portraitShirtSmile}
                 alt="Najil Rahman P M — Kozhikode Full-Stack Web Developer"
@@ -135,14 +135,14 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="about-editorial-item lg:col-span-8 p-5 sm:p-7 lg:p-9 bg-[#EFEFEF] border border-black/15 flex flex-col justify-between gap-6">
-            <div className="space-y-4 text-sm sm:text-base text-[#27272A] leading-relaxed">
+          <div className="about-editorial-item lg:col-span-8 p-5 sm:p-7 lg:p-9 rounded-2xl bg-white/85 border border-black/10 shadow-xs flex flex-col justify-between gap-5 sm:gap-6">
+            <div className="space-y-3.5 sm:space-y-4 text-xs sm:text-base text-[#27272A] leading-relaxed">
               <p>{profileData.bio[1]}</p>
               <p>{profileData.bio[2]}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-black/15">
-              <div className="p-4 bg-[#111111] text-white">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-black/10">
+              <div className="p-4 rounded-xl bg-[#111111] text-white">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] font-bold mb-1">
                   Current Role &bull; Jul. 2026 – Present
                 </div>
@@ -154,7 +154,7 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 bg-white border border-black/15">
+              <div className="p-4 rounded-xl bg-[#F8F8F8] border border-black/10">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#2563EB] font-bold mb-1">
                   Education &bull; {profileData.education.period}
                 </div>
@@ -169,25 +169,27 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Engineering Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Engineering Pillars (Compact Horizontal Rows on Mobile, Grid on Desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
           {pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="about-editorial-item p-6 bg-[#EFEFEF] border border-black/15 hover:border-black transition-colors"
+              className="about-editorial-item p-4 sm:p-6 rounded-2xl bg-white/85 border border-black/10 hover:border-black/30 shadow-xs hover:shadow-md transition-all duration-300 flex items-start gap-3.5 md:block"
             >
               <div
-                className="w-11 h-11 flex items-center justify-center mb-4 text-white"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center md:mb-4 text-white shrink-0 shadow-xs"
                 style={{ backgroundColor: pillar.accent }}
               >
                 {pillar.icon}
               </div>
-              <h3 className="font-display font-bold text-sm sm:text-base tracking-[0.14em] uppercase text-[#111111] mb-2">
-                {pillar.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#3F3F46] leading-relaxed">
-                {pillar.description}
-              </p>
+              <div>
+                <h3 className="font-display font-bold text-xs sm:text-base tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#111111] mb-1.5 sm:mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#3F3F46] leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

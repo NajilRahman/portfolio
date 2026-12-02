@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 export const ProjectsShowcaseSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showAllMobile, setShowAllMobile] = useState<boolean>(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
   const categories = [
@@ -79,17 +80,20 @@ export const ProjectsShowcaseSection: React.FC = () => {
         </div>
 
         {/* Swipeable Tabs on Mobile / Centered on Desktop */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center border-b border-white/15 mb-8 sm:mb-12 gap-2 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center pb-2 mb-8 sm:mb-12 gap-2 sm:gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0">
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs font-display font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer border-b-2 -mb-[1px] whitespace-nowrap shrink-0 ${
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setShowAllMobile(false);
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-display font-bold tracking-[0.14em] uppercase transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'border-[#D94E28] text-white'
-                    : 'border-transparent text-[#8F8F96] hover:text-white'
+                    ? 'bg-[#D94E28] text-white shadow-sm'
+                    : 'bg-[#1C1C1E] text-[#A1A1AA] border border-white/10 hover:text-white hover:border-white/25'
                 }`}
               >
                 {cat.label}
@@ -98,12 +102,14 @@ export const ProjectsShowcaseSection: React.FC = () => {
           })}
         </div>
 
-        {/* Crisp Architectural Cards with Full-Color UI Previews */}
+        {/* Crisp Smooth Cards with Full-Color UI Previews */}
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="showcase-project-card group bg-[#1B1B1B] border border-white/15 hover:border-white transition-all flex flex-col justify-between overflow-hidden"
+              className={`showcase-project-card group rounded-2xl bg-[#1B1B1D] border border-white/10 hover:border-white/30 hover:-translate-y-1 transition-all duration-300 shadow-lg flex-col justify-between overflow-hidden ${
+                idx >= 4 && !showAllMobile ? 'hidden md:flex' : 'flex'
+              }`}
             >
               <div className="relative aspect-[16/10] sm:aspect-auto sm:h-52 w-full overflow-hidden bg-[#0D0D0D]">
                 {project.imageUrl && (
@@ -116,15 +122,14 @@ export const ProjectsShowcaseSection: React.FC = () => {
                     }}
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1B1B1B] via-transparent to-transparent opacity-85" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1B1B1D] via-transparent to-transparent opacity-85" />
 
-                {/* Sharp Architectural Tags (Not Rounded Pills) */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#0D0D0D]/90 text-white border border-white/20">
+                  <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold bg-[#0D0D0D]/90 text-white border border-white/15">
                     {project.company || project.category}
                   </span>
                   {project.stats && project.stats[0] && (
-                    <span className="px-2.5 py-1 text-[10px] font-mono font-bold bg-[#D94E28] text-white">
+                    <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#D94E28] text-white shadow-sm">
                       {project.stats[0].value}
                     </span>
                   )}
@@ -133,30 +138,30 @@ export const ProjectsShowcaseSection: React.FC = () => {
 
               <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="text-[11px] font-mono text-[#E4E4E7] mb-2">
+                  <div className="text-[11px] font-mono text-[#D4D4D8] mb-2">
                     {project.tagline}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white mb-2.5 leading-snug">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-white mb-2 leading-snug">
                     {project.name}
                   </h3>
-                  <p className="text-xs text-[#B8B8C0] leading-relaxed mb-5 line-clamp-3">
+                  <p className="text-xs text-[#B8B8C0] leading-relaxed mb-4 line-clamp-3">
                     {project.description}
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
                     {project.technologies.slice(0, 4).map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 text-[10px] font-mono bg-[#111111] text-[#E4E4E7] border border-white/10"
+                        className="px-2.5 py-1 rounded-md text-[10px] font-mono bg-[#111111] text-[#E4E4E7] border border-white/10"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <div className="pt-3.5 border-t border-white/10 flex items-center justify-between">
                     <button
                       onClick={() => setSelectedProject(project)}
                       className="text-xs font-display font-bold tracking-[0.14em] uppercase text-white hover:text-[#D94E28] flex items-center gap-1.5 cursor-pointer transition-colors"
@@ -171,7 +176,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${project.name} repository`}
-                        className="p-1.5 text-[#A1A1AA] hover:text-white transition-colors"
+                        className="p-2 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-white/5 transition-colors"
                       >
                         <IconGithub size={15} />
                       </a>
@@ -182,6 +187,21 @@ export const ProjectsShowcaseSection: React.FC = () => {
             </article>
           ))}
         </div>
+
+        {/* Mobile Expand Toggle so phones aren't a 15-card marathon */}
+        {filteredProjects.length > 4 && (
+          <div className="mt-6 text-center md:hidden">
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((prev) => !prev)}
+              className="px-5 py-3 rounded-xl bg-[#1E1E20] border border-white/15 text-xs font-display font-bold uppercase tracking-[0.14em] text-white hover:border-[#D94E28] transition-colors cursor-pointer"
+            >
+              {showAllMobile
+                ? 'Show Fewer Platforms'
+                : `View All ${filteredProjects.length} Platforms (+${filteredProjects.length - 4} more)`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Case Study Modal */}
@@ -197,10 +217,10 @@ export const ProjectsShowcaseSection: React.FC = () => {
             data-lenis-prevent="true"
             data-lenis-prevent-wheel="true"
             data-lenis-prevent-touch="true"
-            className="bg-[#161616] border-2 border-white max-w-2xl w-full my-auto shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+            className="bg-[#161618] rounded-2xl border border-white/20 max-w-2xl w-full my-auto shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 sm:p-7 border-b border-white/15 flex justify-between items-start gap-3 sm:gap-4 bg-[#0D0D0D]">
+            <div className="p-4 sm:p-7 border-b border-white/10 flex justify-between items-start gap-3 sm:gap-4 bg-[#101012]">
               <div>
                 <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#D94E28] font-bold">
                   {selectedProject.company} &bull; {selectedProject.category}
@@ -211,7 +231,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedProject(null)}
-                className="w-9 h-9 border border-white/30 text-white hover:bg-white hover:text-black flex items-center justify-center font-mono text-sm transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl border border-white/20 text-white hover:bg-white hover:text-black flex items-center justify-center font-mono text-sm transition-colors cursor-pointer shrink-0"
                 aria-label="Close case study modal"
               >
                 &times;
@@ -229,7 +249,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
                 {selectedProject.description}
               </p>
 
-              <div className="p-4 bg-[#0D0D0D] border-l-4 border-[#16A34A]">
+              <div className="p-4 rounded-xl bg-[#0D0D0F] border-l-4 border-[#16A34A]">
                 <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80] font-bold mb-1">
                   Verified Production Impact
                 </h4>
@@ -260,7 +280,7 @@ export const ProjectsShowcaseSection: React.FC = () => {
                   {selectedProject.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 text-xs font-mono bg-[#0D0D0D] text-white border border-white/20"
+                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#0D0D0F] text-white border border-white/15"
                     >
                       {tech}
                     </span>
@@ -269,10 +289,10 @@ export const ProjectsShowcaseSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 sm:p-6 border-t border-white/15 bg-[#0D0D0D] flex justify-end">
+            <div className="p-4 sm:p-6 border-t border-white/10 bg-[#101012] flex justify-end">
               <button
                 onClick={() => setSelectedProject(null)}
-                className="px-6 py-2.5 bg-white text-[#111111] font-display font-bold text-xs tracking-[0.2em] uppercase hover:bg-[#D94E28] hover:text-white transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-white text-[#111111] font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#D94E28] hover:text-white transition-colors cursor-pointer"
               >
                 Close
               </button>

@@ -23,12 +23,15 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #141414;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #404040;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #D94E28;
 }
@@ -40,22 +43,27 @@ body {
   }
 }
 
-/* Boxed Architectural Section Titles — Mobile & Desktop Responsive */
+/* Editorial Section Titles — Smooth Architectural Framing */
 .section-boxed-title {
   display: inline-block;
-  border: 3px solid #111111;
-  padding: 0.5rem 1.25rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-radius: 0.875rem;
+  background-color: rgba(255, 255, 255, 0.72);
+  padding: 0.55rem 1.4rem;
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #111111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 .section-boxed-title-dark {
   display: inline-block;
-  border: 3px solid #FFFFFF;
-  padding: 0.5rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.875rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.55rem 1.4rem;
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -64,16 +72,18 @@ body {
 }
 
 @media (min-width: 640px) {
+
   .section-boxed-title,
   .section-boxed-title-dark {
-    padding: 0.65rem 2.25rem;
-    letter-spacing: 0.24em;
+    padding: 0.7rem 2.2rem;
+    letter-spacing: 0.22em;
   }
 }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -95,7 +105,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

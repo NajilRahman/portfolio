@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-10 sm:py-12 bg-[#111111] text-white border-t border-white/10">
+    <footer className="pt-10 pb-24 md:py-12 bg-[#111111] text-white border-t border-white/10">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center text-center gap-5 sm:gap-6">
         <button
           onClick={scrollToTop}
@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
           <a
             href={`mailto:${profileData.email}`}
             aria-label="Email"
-            className="w-9 h-9 border border-white/25 flex items-center justify-center text-white hover:bg-[#EA4335] hover:border-[#EA4335] transition-colors"
+            className="w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center text-white hover:bg-[#EA4335] hover:border-[#EA4335] transition-colors"
           >
             <IconMail size={16} />
           </a>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="w-9 h-9 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+            className="w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
           >
             <IconGithub size={16} />
           </a>
@@ -51,14 +51,14 @@ export const Footer: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="w-9 h-9 border border-white/25 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-colors"
+            className="w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-colors"
           >
             <IconLinkedin size={16} />
           </a>
           <a
             href={`tel:${profileData.phone}`}
             aria-label="Phone"
-            className="w-9 h-9 border border-white/25 flex items-center justify-center text-white hover:bg-[#16A34A] hover:border-[#16A34A] transition-colors"
+            className="w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center text-white hover:bg-[#16A34A] hover:border-[#16A34A] transition-colors"
           >
             <IconPhone size={16} />
           </a>

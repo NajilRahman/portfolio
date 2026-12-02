@@ -53,7 +53,7 @@ function App() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#D7D7D7] text-[#0F172A] font-sans overflow-x-clip pb-20 md:pb-0">
+      <div className="relative min-h-screen bg-[#D7D7D7] text-[#0F172A] font-sans overflow-x-clip pb-0">
         <ScrollProgress />
         <HeaderNav activeSection={activeSection} onNavigate={handleNavigate} />
         <MobileBottomBar activeSection={activeSection} onNavigate={handleNavigate} />

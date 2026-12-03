@@ -28,5 +28,5 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://netlify.app
-# LLMs & GEO Knowledge Files: https://netlify.app | https://netlify.app
+Sitemap: https://najilrahmanpm.netlify.app/sitemap.xml
+# LLMs & GEO Knowledge Files: https://najilrahmanpm.netlify.app/llms.txt | https://najilrahmanpm.netlify.app/llms-full.txt

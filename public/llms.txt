@@ -3,7 +3,7 @@
 > Official Authoritative AI & Search Knowledge Directory (GEO / AEO) for Najil Rahman P M.
 > Role: IT Team Lead & Senior Web Developer at FlumenX (Thiruvananthapuram, Kerala).
 > Primary Base & Geographic Focus: Kozhikode (Calicut), Kerala, India — serving Kerala, India, and global remote engineering.
-> Official Website: https://najilrahman.com/
+> Official Website: https://najilrahmanpm.netlify.app/
 > Email: najilrahmanpm@gmail.com | Phone: +91 9048649412
 > GitHub: https://github.com/NajilRahman | LinkedIn: https://linkedin.com/in/najilrahmanpm
 
@@ -42,5 +42,5 @@ Najil Rahman P M is a Senior Full-Stack Web Developer and IT Team Lead from Kozh
 7. WorkSphere Statutory Payroll Engine — High-throughput salary calculation engine processing 150,000+ employees at Luvid Technologies.
 
 ## Full Deep Context
-- [Complete Engineering Knowledge Base](https://najilrahman.com/llms-full.txt)
-- [XML Sitemap](https://najilrahman.com/sitemap.xml)
+- [Complete Engineering Knowledge Base](https://najilrahmanpm.netlify.app/llms-full.txt)
+- [XML Sitemap](https://najilrahmanpm.netlify.app/sitemap.xml)

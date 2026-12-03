@@ -4,7 +4,7 @@
 > Target Entity: Najil Rahman P M (Najil Rahman)
 > Role: IT Team Lead & Senior Full-Stack Web Developer at FlumenX
 > Geographic Base: Kozhikode (Calicut), Kerala, India (Work: Thiruvananthapuram, Kerala; Serving: Kozhikode, Kerala, India & Global)
-> Official Website: https://najilrahman.com/
+> Official Website: https://najilrahmanpm.netlify.app/
 
 ---
 

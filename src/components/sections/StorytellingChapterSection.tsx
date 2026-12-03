@@ -289,19 +289,19 @@ export const StorytellingChapterSection: React.FC = () => {
             >
               {/* Chapter Visual */}
               {current.overlayOrientation === 'portrait' ? (
-                <div className="mb-4 grid grid-cols-12 gap-2.5">
-                  <div className="col-span-7 aspect-[4/3] sm:aspect-[16/11] rounded-xl border border-white/12 overflow-hidden bg-[#090A0F]">
+                <div className="mb-4 grid grid-cols-2 gap-2.5">
+                  <div className="aspect-[4/5] rounded-xl border border-white/12 overflow-hidden bg-[#090A0F]">
                     <img
                       src={current.primaryVisual}
                       alt={current.title}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <div className="col-span-5 aspect-[3/4] rounded-xl border border-white/20 overflow-hidden bg-[#0D0D0D]">
+                  <div className="aspect-[4/5] rounded-xl border border-white/20 overflow-hidden bg-[#0D0D0D]">
                     <img
                       src={current.overlayVisual}
                       alt={current.caption}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-[50%_20%]"
                     />
                   </div>
                 </div>
@@ -537,7 +537,9 @@ export const StorytellingChapterSection: React.FC = () => {
                     <img
                       src={current.overlayVisual}
                       alt={current.caption}
-                      className="w-full h-full object-cover object-top"
+                      className={`w-full h-full object-cover ${
+                        current.overlayOrientation === 'portrait' ? 'object-[50%_20%]' : 'object-top'
+                      }`}
                     />
                     {current.overlayOrientation === 'portrait' && (
                       <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0D0D0D]/80 via-[#0D0D0D]/25 to-transparent pointer-events-none" />

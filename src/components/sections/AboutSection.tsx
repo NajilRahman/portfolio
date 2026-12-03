@@ -117,14 +117,14 @@ export const AboutSection: React.FC = () => {
 
         {/* Single Purposeful Editorial Portrait + Narrative */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 mb-10 sm:mb-14 items-stretch">
-          <div className="about-editorial-item lg:col-span-4">
-            <div className="relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px] rounded-2xl overflow-hidden border border-black/15 shadow-lg bg-[#141414]">
+          <div className="about-editorial-item lg:col-span-4 flex justify-center lg:block">
+            <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[340px] rounded-2xl overflow-hidden border border-black/15 shadow-lg bg-[#141414]">
               <img
                 src={portraitShirtSmile}
                 alt="Najil Rahman P M — Kozhikode Full-Stack Web Developer"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-[50%_30%]"
               />
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 to-transparent text-white">
+              <div className="absolute inset-x-0 bottom-0 p-4 pt-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8]">
                   Kozhikode &bull; Kerala
                 </div>
